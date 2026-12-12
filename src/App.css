@@ -1,0 +1,261 @@
+.app-shell {
+  min-height: 100vh;
+  background: #f3f7fd;
+}
+
+.app-header {
+  background: #ffffff;
+  border-bottom: 1px solid #e5eaf2;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+}
+
+.brand-name.MuiTypography-root {
+  color: #111827;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.page-subtitle.MuiTypography-root {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.page-content.MuiContainer-root {
+  padding-top: 56px;
+  padding-bottom: 64px;
+}
+
+.page-intro {
+  margin-bottom: 28px;
+}
+
+.page-title.MuiTypography-root {
+  color: #111827;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.page-description.MuiTypography-root {
+  margin: 8px 0 0;
+  color: #64748b;
+  font-size: 0.98rem;
+}
+
+.report-panel.MuiPaper-root {
+  max-width: 760px;
+  padding: 32px;
+  border: 1px solid #e5eaf2;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.section-title.MuiTypography-root {
+  margin-bottom: 24px;
+  color: #263445;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.report-title.MuiTypography-root {
+  margin: 0;
+  color: #111827;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.supporting-copy.MuiTypography-root {
+  max-width: 520px;
+  margin: 8px 0 28px;
+  color: #64748b;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.export-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.format-field {
+  width: 220px;
+}
+
+.field-label.MuiTypography-root {
+  display: block;
+  margin-bottom: 8px;
+  color: #263445;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.format-select .MuiSelect-select {
+  padding-top: 11px;
+  padding-bottom: 11px;
+}
+
+.preview-button.MuiButton-root {
+  min-height: 44px;
+  padding: 0 24px;
+  background: #2065d1;
+  font-weight: 600;
+  text-transform: none;
+  box-shadow: none;
+}
+
+.preview-button.MuiButton-root:hover {
+  background: #1856b5;
+  box-shadow: none;
+}
+
+.save-button.MuiButton-root {
+  min-height: 44px;
+  padding: 0 20px;
+  border-color: #2065d1;
+  color: #2065d1;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.preview-dialog .MuiDialog-paper {
+  border: 1px solid #e5eaf2;
+  border-radius: 10px;
+}
+
+.preview-dialog-title.MuiDialogTitle-root {
+  padding: 24px 28px 20px;
+}
+
+.dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.dialog-report-title.MuiTypography-root {
+  color: #111827;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.dialog-format.MuiTypography-root {
+  margin: 6px 0 0;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.dialog-row-count.MuiTypography-root {
+  flex: 0 0 auto;
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.preview-dialog-content.MuiDialogContent-root {
+  padding: 0;
+}
+
+.preview-table-container {
+  max-height: min(62vh, 560px);
+  overflow-x: auto;
+}
+
+.preview-table-container .MuiTable-root {
+  min-width: 900px;
+}
+
+.preview-table-container .MuiTableCell-root {
+  padding: 13px 16px;
+  border-bottom-color: #e5eaf2;
+  color: #263445;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.preview-table-container .MuiTableHead-root .MuiTableCell-root {
+  background: #f8fafd;
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.table-empty-state {
+  display: grid;
+  min-height: 220px;
+  place-items: center;
+  padding: 24px;
+  color: #64748b;
+  text-align: center;
+}
+
+.preview-dialog-actions.MuiDialogActions-root {
+  padding: 16px 28px;
+}
+
+.back-button.MuiButton-root {
+  min-width: 88px;
+  color: #2065d1;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.dialog-download-button.MuiButton-root {
+  background: #2065d1;
+  font-weight: 600;
+  text-transform: none;
+  box-shadow: none;
+}
+
+@media (max-width: 600px) {
+  .header-content.MuiContainer-root {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-height: 76px;
+  }
+
+  .page-content.MuiContainer-root {
+    padding-top: 36px;
+    padding-bottom: 40px;
+  }
+
+  .page-title.MuiTypography-root {
+    font-size: 1.5rem;
+  }
+
+  .report-panel.MuiPaper-root {
+    padding: 24px 20px;
+  }
+
+  .export-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .format-field {
+    width: 100%;
+  }
+
+  .preview-dialog-title.MuiDialogTitle-root {
+    padding: 20px;
+  }
+
+  .dialog-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .preview-dialog-actions.MuiDialogActions-root {
+    padding: 12px 20px;
+  }
+}
