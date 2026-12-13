@@ -1,26 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSnackbar } from 'notistack';
 import {
-  Box,
-  Button,
-  Container,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  FormControl,
-  MenuItem,
-  Paper,
-  Select,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Typography,
+  Box, Button, CircularProgress, Container, Dialog, DialogActions, DialogContent,
+  DialogTitle, FormControl, MenuItem, Paper, Select, Table, TableBody, TableCell,
+  TableContainer, TableHead, TableRow, Typography,
 } from '@mui/material';
-import { downloadPdf, downloadXlsx, REPORT_COLUMNS, REPORT_TITLE } from './reportExport.js';
+import { createPdfBlob, downloadPdf, downloadXlsx, prepareReport, productionTables, REPORT_TITLE } from './reportExport.js';
 import './App.css';
 
 const productionRows = [
@@ -36,173 +21,171 @@ const productionRows = [
   { line: 'Line 10', product: 'Safety Module X2', planned: 590, actual: 531, efficiency: 90.0, status: 'Below plan' },
 ];
 
+const excludedReports = ['Cumulative Energy Report', 'Operator Assignments'];
+
 function App() {
   const [format, setFormat] = useState('PDF');
+  const [reportType, setReportType] = useState(REPORT_TITLE);
   const [previewOpen, setPreviewOpen] = useState(false);
+  const [isGenerating, setIsGenerating] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
+  const [preparedTables, setPreparedTables] = useState(null);
+  const [pdfUrl, setPdfUrl] = useState(null);
+  const [previewError, setPreviewError] = useState(false);
+  const generationId = useRef(0);
   const { enqueueSnackbar } = useSnackbar();
-  const previewRows = productionRows.slice(0, 500);
+  const canPreview = !excludedReports.includes(reportType);
+  const reportSource = reportType === REPORT_TITLE
+    ? productionTables.map((table, index) => ({ ...table, rows: index === 0 ? productionRows : table.rows }))
+    : [{ title: reportType, columns: [{ header: 'Report', key: 'report' }], rows: [{ report: 'Mock export data' }] }];
+
+  const releasePreview = () => {
+    if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+    setPdfUrl(null);
+    setPreparedTables(null);
+    setIsGenerating(false);
+    setPreviewError(false);
+  };
+
+  useEffect(() => () => {
+    if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+  }, [pdfUrl]);
+
+  const closePreview = () => {
+    generationId.current += 1;
+    setPreviewOpen(false);
+    releasePreview();
+  };
+
+  const handlePreview = async () => {
+    if (isGenerating) return;
+    const activeGeneration = generationId.current + 1;
+    generationId.current = activeGeneration;
+    setIsGenerating(true);
+    setPreparedTables(null);
+    setPreviewError(false);
+    setPreviewOpen(true);
+    try {
+      const prepared = prepareReport(reportSource);
+      setPreparedTables(prepared);
+      let nextPdfUrl = null;
+      if (format === 'PDF') {
+        const previewTables = prepared.map((table) => ({ ...table, rows: table.rows.slice(0, 500) }));
+        const blob = await createPdfBlob(previewTables);
+        nextPdfUrl = URL.createObjectURL(blob);
+      }
+      if (generationId.current !== activeGeneration) {
+        if (nextPdfUrl) URL.revokeObjectURL(nextPdfUrl);
+        return;
+      }
+      setPdfUrl(nextPdfUrl);
+    } catch {
+      if (generationId.current === activeGeneration) {
+        setPreviewError(true);
+        enqueueSnackbar('Unable to generate the report preview. Please try again.', { variant: 'error' });
+      }
+    } finally {
+      if (generationId.current === activeGeneration) setIsGenerating(false);
+    }
+  };
 
   const handleDownload = async () => {
     setIsDownloading(true);
     try {
-      if (format === 'XLSX') {
-        await downloadXlsx(productionRows);
-      } else {
-        await downloadPdf(productionRows);
-      }
+      const data = preparedTables || prepareReport(reportSource);
+      if (format === 'XLSX') await downloadXlsx(data);
+      else await downloadPdf(data);
     } catch {
-      enqueueSnackbar(`Unable to generate the ${format} report. Please try again.`, {
-        variant: 'error',
-      });
+      enqueueSnackbar(`Unable to generate the ${format} report. Please try again.`, { variant: 'error' });
     } finally {
       setIsDownloading(false);
     }
   };
 
+  const tableRowCount = (table) => table.rows.length;
+
   return (
     <Box className='app-shell'>
       <Box component='header' className='app-header'>
         <Container maxWidth='lg' className='header-content'>
-          <Typography component='div' className='brand-name'>
-            MirAIe PROFACTORY
-          </Typography>
-          <Typography component='div' className='page-subtitle'>
-            Report Preview &amp; Export
-          </Typography>
+          <Typography component='div' className='brand-name'>MirAIe PROFACTORY</Typography>
+          <Typography component='div' className='page-subtitle'>Report Preview &amp; Export</Typography>
         </Container>
       </Box>
-
       <Container component='main' maxWidth='lg' className='page-content'>
         <Box className='page-intro'>
-          <Typography component='h1' variant='h4' className='page-title'>
-            Report export
-          </Typography>
-          <Typography component='p' className='page-description'>
-            Choose a file format and preview your report before downloading.
-          </Typography>
+          <Typography component='h1' variant='h4' className='page-title'>Report export</Typography>
+          <Typography component='p' className='page-description'>Choose a file format and preview your report before downloading.</Typography>
         </Box>
-
         <Paper component='section' elevation={0} className='report-panel'>
-          <Typography component='h2' variant='h6' className='section-title'>
-            Export report
-          </Typography>
-          <Typography component='p' className='report-title'>
-            Production Summary Report
-          </Typography>
-          <Typography component='p' className='supporting-copy'>
-            Review the report preview before downloading a copy in your preferred format.
-          </Typography>
-
+          <Typography component='h2' variant='h6' className='section-title'>Export report</Typography>
+          <Typography component='p' className='report-title'>{reportType}</Typography>
+          <Typography component='p' className='supporting-copy'>Review the report preview before downloading a copy in your preferred format.</Typography>
           <Box className='export-controls'>
             <Box className='format-field'>
-              <Typography component='label' id='format-label' className='field-label'>
-                File format
-              </Typography>
+              <Typography component='label' id='report-label' className='field-label'>Report</Typography>
               <FormControl fullWidth>
-                <Select
-                  aria-labelledby='format-label'
-                  value={format}
-                  onChange={(event) => setFormat(event.target.value)}
-                  inputProps={{ 'aria-label': 'File format' }}
-                  className='format-select'
-                >
-                  <MenuItem value='PDF'>PDF</MenuItem>
-                  <MenuItem value='XLSX'>XLSX</MenuItem>
+                <Select aria-labelledby='report-label' value={reportType} onChange={(event) => setReportType(event.target.value)}>
+                  <MenuItem value={REPORT_TITLE}>{REPORT_TITLE}</MenuItem>
+                  {excludedReports.map((name) => <MenuItem key={name} value={name}>{name}</MenuItem>)}
                 </Select>
               </FormControl>
             </Box>
-            <Button
-              variant='contained'
-              color='primary'
-              className='preview-button'
-              onClick={() => setPreviewOpen(true)}
-            >
-              Preview
-            </Button>
-            <Button
-              variant='outlined'
-              className='save-button'
-              disabled={isDownloading}
-              onClick={handleDownload}
-            >
-              Save / Export
+            <Box className='format-field'>
+              <Typography component='label' id='format-label' className='field-label'>File format</Typography>
+              <FormControl fullWidth>
+                <Select aria-labelledby='format-label' value={format} onChange={(event) => setFormat(event.target.value)}>
+                  <MenuItem value='PDF'>PDF</MenuItem><MenuItem value='XLSX'>XLSX</MenuItem>
+                </Select>
+              </FormControl>
+            </Box>
+            {canPreview && <Button variant='contained' color='primary' className='preview-button' disabled={isGenerating} onClick={handlePreview}>
+              {isGenerating ? 'Preparing…' : 'Preview'}
+            </Button>}
+            <Button variant='outlined' className='save-button' disabled={isDownloading} onClick={handleDownload}>
+              {isDownloading ? 'Preparing…' : 'Save / Export'}
             </Button>
           </Box>
         </Paper>
       </Container>
-
-      <Dialog
-        open={previewOpen}
-        onClose={() => setPreviewOpen(false)}
-        fullWidth
-        maxWidth='xl'
-        aria-labelledby='preview-dialog-title'
-        className='preview-dialog'
-      >
+      <Dialog open={previewOpen} onClose={closePreview} fullWidth maxWidth='xl' aria-labelledby='preview-dialog-title' className='preview-dialog'>
         <DialogTitle id='preview-dialog-title' className='preview-dialog-title'>
           <Box className='dialog-heading'>
             <Box>
-              <Typography component='h2' className='dialog-report-title'>
-                {REPORT_TITLE}
-              </Typography>
-              <Typography component='p' className='dialog-format'>
-                Preview format: {format}
-              </Typography>
+              <Typography component='h2' className='dialog-report-title'>{REPORT_TITLE}</Typography>
+              <Typography component='p' className='dialog-format'>Preview format: {format}</Typography>
             </Box>
-            <Typography component='span' className='dialog-row-count'>
-              {previewRows.length} production lines
-            </Typography>
+            <Typography component='span' className='dialog-row-count'>{preparedTables?.[0]?.rows.length || 0} production lines</Typography>
           </Box>
         </DialogTitle>
         <DialogContent className='preview-dialog-content' dividers>
-          {previewRows.length > 0 ? (
-            <TableContainer className='preview-table-container'>
-              <Table aria-label='Production summary report' size='medium' stickyHeader>
-                <TableHead>
-                  <TableRow>
-                    {REPORT_COLUMNS.map((column) => (
-                      <TableCell
-                        key={column.key}
-                        align={column.key === 'planned' || column.key === 'actual' || column.key === 'efficiency' ? 'right' : 'left'}
-                      >
-                        {column.header}
-                      </TableCell>
-                    ))}
-                  </TableRow>
-                </TableHead>
-                <TableBody>
-                  {previewRows.map((row) => (
-                    <TableRow key={row.line} hover>
-                      <TableCell>{row.line}</TableCell>
-                      <TableCell>{row.product}</TableCell>
-                      <TableCell align='right'>{row.planned.toLocaleString()}</TableCell>
-                      <TableCell align='right'>{row.actual.toLocaleString()}</TableCell>
-                      <TableCell align='right'>{row.efficiency.toFixed(1)}%</TableCell>
-                      <TableCell>{row.status}</TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </TableContainer>
-          ) : (
-            <Box className='table-empty-state'>
-              <Typography component='p'>No production data is available for this report.</Typography>
-            </Box>
+          {isGenerating ? <Box className='table-empty-state'><CircularProgress /><Typography>Preparing report preview…</Typography></Box> : null}
+          {!isGenerating && previewError && <Box className='table-empty-state'><Typography component='p'>Unable to generate the report preview. Please try again.</Typography></Box>}
+          {!isGenerating && !previewError && preparedTables?.every((table) => tableRowCount(table) === 0) && (
+            <Box className='table-empty-state'><Typography component='p'>No report data is available for this report.</Typography></Box>
           )}
+          {!isGenerating && !previewError && preparedTables?.map((table, tableIndex) => {
+            const rows = table.rows.slice(0, 500);
+            return (
+              <Box key={`${table.title}-${tableIndex}`} sx={{ mb: 3 }}>
+                <Typography component='h3' variant='h6'>{table.title}</Typography>
+                <TableContainer className='preview-table-container'>
+                  <Table aria-label={`${table.title} report`} size='medium' stickyHeader>
+                    <TableHead><TableRow>{table.columns.map((column) => <TableCell key={column.key}>{column.header}</TableCell>)}</TableRow></TableHead>
+                    <TableBody>{rows.map((row, rowIndex) => <TableRow key={`${table.title}-${rowIndex}`} hover>
+                      {table.columns.map((column) => <TableCell key={column.key}>{String(row[column.key] ?? '')}</TableCell>)}
+                    </TableRow>)}</TableBody>
+                  </Table>
+                </TableContainer>
+                {table.rows.length > 500 && <Typography component='p'>Showing first 500 of {table.rows.length} rows. Download the file for all rows.</Typography>}
+              </Box>
+            );
+          })}
+          {!previewError && format === 'PDF' && pdfUrl && <Box component='iframe' title='PDF report preview' src={pdfUrl} sx={{ width: '100%', height: 520, border: 0, mt: 2 }} />}
         </DialogContent>
         <DialogActions className='preview-dialog-actions'>
-          <Button onClick={() => setPreviewOpen(false)} className='back-button'>
-            Back
-          </Button>
-          <Button
-            onClick={handleDownload}
-            disabled={isDownloading}
-            variant='contained'
-            className='dialog-download-button'
-          >
-            {isDownloading ? 'Preparing…' : 'Download'}
-          </Button>
+          <Button onClick={closePreview} className='back-button'>Back</Button>
+          <Button onClick={handleDownload} disabled={isDownloading} variant='contained' className='dialog-download-button'>{isDownloading ? 'Preparing…' : 'Download'}</Button>
         </DialogActions>
       </Dialog>
     </Box>
