@@ -374,6 +374,22 @@
   font-weight: 600;
 }
 
+.xlsx-row-limit-message,
+.preview-row-limit-message.MuiTypography-root {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 10px 16px;
+  border-top: 1px solid #e5eaf2;
+  background: #f3f7fd;
+  color: #64748b;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.preview-row-limit-message.MuiTypography-root {
+  width: 100%;
+}
+
 .preview-dialog-content .MuiTypography-h6 {
   margin: 0 0 12px;
   color: #263445;

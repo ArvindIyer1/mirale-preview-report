@@ -6,7 +6,8 @@ import {
   FormControl, MenuItem, Paper, Select, Typography,
 } from '@mui/material';
 import { REPORT_TITLE, reportData } from './data/reports/index.js';
-import { createPdfBlob, createXlsxArtifact, downloadPdf, downloadPdfBlob, downloadXlsx, downloadXlsxBuffer, prepareReport } from './reportExport.js';
+import { createPdfBlob, createXlsxArtifact, downloadPdf, downloadXlsx, downloadXlsxBuffer, prepareReport } from './reportExport.js';
+import { createPreviewTables, getPreviewLimitMessage } from './reportPreview.js';
 import useXlsxPreview from './XlsxPreview.jsx';
 import './App.css';
 
@@ -17,7 +18,6 @@ function App() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
   const [preparedTables, setPreparedTables] = useState(null);
-  const [pdfBlob, setPdfBlob] = useState(null);
   const [pdfUrl, setPdfUrl] = useState(null);
   const [xlsxBuffer, setXlsxBuffer] = useState(null);
   const [xlsxSheets, setXlsxSheets] = useState(null);
@@ -32,7 +32,6 @@ function App() {
   const releasePreview = () => {
     if (pdfUrl) URL.revokeObjectURL(pdfUrl);
     setPdfUrl(null);
-    setPdfBlob(null);
     setXlsxBuffer(null);
     setXlsxSheets(null);
     setPreparedTables(null);
@@ -56,7 +55,6 @@ function App() {
     generationId.current = activeGeneration;
     setIsGenerating(true);
     setPreparedTables(null);
-    setPdfBlob(null);
     setXlsxBuffer(null);
     setXlsxSheets(null);
     setPreviewError(false);
@@ -66,9 +64,9 @@ function App() {
       setPreparedTables(prepared);
       let nextPdfUrl = null;
       if (format === 'PDF') {
-        const blob = await createPdfBlob(prepared, REPORT_TITLE);
+        const previewTables = createPreviewTables(prepared);
+        const blob = await createPdfBlob(previewTables, REPORT_TITLE);
         nextPdfUrl = URL.createObjectURL(blob);
-        if (generationId.current === activeGeneration) setPdfBlob(blob);
       } else {
         const artifact = await createXlsxArtifact(prepared);
         if (generationId.current === activeGeneration) {
@@ -97,7 +95,6 @@ function App() {
       const data = preparedTables || prepareReport(reportSource);
       if (format === 'XLSX' && previewOpen && xlsxBuffer) downloadXlsxBuffer(xlsxBuffer);
       else if (format === 'XLSX') await downloadXlsx(data);
-      else if (previewOpen && pdfBlob) downloadPdfBlob(pdfBlob);
       else await downloadPdf(data, REPORT_TITLE);
     } catch {
       enqueueSnackbar(`Unable to generate the ${format} report. Please try again.`, { variant: 'error' });
@@ -168,6 +165,14 @@ function App() {
           )}
           {!isGenerating && !previewError && format === 'XLSX' && xlsxPreview}
           {!previewError && format === 'PDF' && pdfUrl && <Box component='iframe' title='PDF report preview' src={pdfUrl} className='pdf-preview-frame' />}
+          {!isGenerating && !previewError && format === 'PDF' && preparedTables?.map((table, tableIndex) => {
+            const previewLimitMessage = getPreviewLimitMessage(table.rows.length);
+            return previewLimitMessage && (
+              <Typography key={`${table.title}-${tableIndex}`} component='p' role='status' className='preview-row-limit-message'>
+                {previewLimitMessage}
+              </Typography>
+            );
+          })}
         </DialogContent>
         <DialogActions className='preview-dialog-actions'>
           <Button onClick={closePreview} className='back-button'>Back</Button>

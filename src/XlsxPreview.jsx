@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Box, Button } from '@mui/material';
+import { getPreviewLimitMessage, getPreviewRows } from './reportPreview.js';
 
 function getColumnLabel(columnNumber) {
   let label = '';
@@ -17,6 +18,9 @@ function useXlsxPreview(sheets) {
   const activeSheet = sheets?.[Math.min(activeSheetIndex, sheets.length - 1)];
 
   if (!activeSheet) return null;
+
+  const { rows: visibleRows, totalDataRows } = getPreviewRows(activeSheet.rows, 2);
+  const previewLimitMessage = getPreviewLimitMessage(totalDataRows);
 
   return (
     <Box className='xlsx-preview-shell'>
@@ -37,7 +41,7 @@ function useXlsxPreview(sheets) {
             </tr>
           </thead>
           <tbody>
-            {activeSheet.rows.map((row, rowIndex) => (
+            {visibleRows.map((row, rowIndex) => (
               <tr key={rowIndex}>
                 <th scope='row' className='xlsx-row-heading'>{rowIndex + 1}</th>
                 {row.map((cell, columnIndex) => {
@@ -58,6 +62,11 @@ function useXlsxPreview(sheets) {
           </tbody>
         </table>
       </Box>
+      {previewLimitMessage && (
+        <Box role='status' className='xlsx-row-limit-message'>
+          {previewLimitMessage}
+        </Box>
+      )}
       <Box component='nav' aria-label='Workbook sheets' className='xlsx-sheet-tabs'>
         {sheets.map((sheet, sheetIndex) => (
           <Button
