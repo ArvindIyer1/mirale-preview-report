@@ -115,5 +115,9 @@ export async function createPdfBlob(tables) {
 
 export async function downloadPdf(tables) {
   const blob = await createPdfBlob(tables);
+  downloadPdfBlob(blob);
+}
+
+export function downloadPdfBlob(blob) {
   saveAs(blob, 'Production_Summary_Report.pdf');
 }

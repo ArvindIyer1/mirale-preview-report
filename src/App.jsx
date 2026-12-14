@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSnackbar } from 'notistack';
+import DownloadIcon from '@mui/icons-material/Download';
 import {
   Box, Button, CircularProgress, Container, Dialog, DialogActions, DialogContent,
   DialogTitle, FormControl, MenuItem, Paper, Select, Table, TableBody, TableCell,
   TableContainer, TableHead, TableRow, Typography,
 } from '@mui/material';
-import { createPdfBlob, downloadPdf, downloadXlsx, prepareReport, productionTables, REPORT_TITLE } from './reportExport.js';
+import { createPdfBlob, downloadPdf, downloadPdfBlob, downloadXlsx, prepareReport, productionTables, REPORT_TITLE } from './reportExport.js';
 import './App.css';
 
 const productionRows = [
@@ -30,6 +31,7 @@ function App() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
   const [preparedTables, setPreparedTables] = useState(null);
+  const [pdfBlob, setPdfBlob] = useState(null);
   const [pdfUrl, setPdfUrl] = useState(null);
   const [previewError, setPreviewError] = useState(false);
   const generationId = useRef(0);
@@ -42,6 +44,7 @@ function App() {
   const releasePreview = () => {
     if (pdfUrl) URL.revokeObjectURL(pdfUrl);
     setPdfUrl(null);
+    setPdfBlob(null);
     setPreparedTables(null);
     setIsGenerating(false);
     setPreviewError(false);
@@ -63,6 +66,7 @@ function App() {
     generationId.current = activeGeneration;
     setIsGenerating(true);
     setPreparedTables(null);
+    setPdfBlob(null);
     setPreviewError(false);
     setPreviewOpen(true);
     try {
@@ -70,9 +74,9 @@ function App() {
       setPreparedTables(prepared);
       let nextPdfUrl = null;
       if (format === 'PDF') {
-        const previewTables = prepared.map((table) => ({ ...table, rows: table.rows.slice(0, 500) }));
-        const blob = await createPdfBlob(previewTables);
+        const blob = await createPdfBlob(prepared);
         nextPdfUrl = URL.createObjectURL(blob);
+        if (generationId.current === activeGeneration) setPdfBlob(blob);
       }
       if (generationId.current !== activeGeneration) {
         if (nextPdfUrl) URL.revokeObjectURL(nextPdfUrl);
@@ -94,6 +98,7 @@ function App() {
     try {
       const data = preparedTables || prepareReport(reportSource);
       if (format === 'XLSX') await downloadXlsx(data);
+      else if (previewOpen && pdfBlob) downloadPdfBlob(pdfBlob);
       else await downloadPdf(data);
     } catch {
       enqueueSnackbar(`Unable to generate the ${format} report. Please try again.`, { variant: 'error' });
@@ -148,23 +153,33 @@ function App() {
           </Box>
         </Paper>
       </Container>
-      <Dialog open={previewOpen} onClose={closePreview} fullWidth maxWidth='xl' aria-labelledby='preview-dialog-title' className='preview-dialog'>
-        <DialogTitle id='preview-dialog-title' className='preview-dialog-title'>
-          <Box className='dialog-heading'>
-            <Box>
-              <Typography component='h2' className='dialog-report-title'>{REPORT_TITLE}</Typography>
-              <Typography component='p' className='dialog-format'>Preview format: {format}</Typography>
+      <Dialog
+        open={previewOpen}
+        onClose={closePreview}
+        fullWidth
+        maxWidth='xl'
+        aria-label={format === 'PDF' ? 'PDF report preview' : undefined}
+        aria-labelledby={format === 'XLSX' ? 'preview-dialog-title' : undefined}
+        className={`preview-dialog ${format === 'PDF' ? 'pdf-preview-dialog' : ''}`}
+      >
+        {format === 'XLSX' && (
+          <DialogTitle id='preview-dialog-title' className='preview-dialog-title'>
+            <Box className='dialog-heading'>
+              <Box>
+                <Typography component='h2' className='dialog-report-title'>{REPORT_TITLE}</Typography>
+                <Typography component='p' className='dialog-format'>Preview format: {format}</Typography>
+              </Box>
+              <Typography component='span' className='dialog-row-count'>{preparedTables?.[0]?.rows.length || 0} production lines</Typography>
             </Box>
-            <Typography component='span' className='dialog-row-count'>{preparedTables?.[0]?.rows.length || 0} production lines</Typography>
-          </Box>
-        </DialogTitle>
+          </DialogTitle>
+        )}
         <DialogContent className='preview-dialog-content' dividers>
           {isGenerating ? <Box className='table-empty-state'><CircularProgress /><Typography>Preparing report preview…</Typography></Box> : null}
           {!isGenerating && previewError && <Box className='table-empty-state'><Typography component='p'>Unable to generate the report preview. Please try again.</Typography></Box>}
           {!isGenerating && !previewError && preparedTables?.every((table) => tableRowCount(table) === 0) && (
             <Box className='table-empty-state'><Typography component='p'>No report data is available for this report.</Typography></Box>
           )}
-          {!isGenerating && !previewError && preparedTables?.map((table, tableIndex) => {
+          {!isGenerating && !previewError && format === 'XLSX' && preparedTables?.map((table, tableIndex) => {
             const rows = table.rows.slice(0, 500);
             return (
               <Box key={`${table.title}-${tableIndex}`} sx={{ mb: 3 }}>
@@ -181,11 +196,11 @@ function App() {
               </Box>
             );
           })}
-          {!previewError && format === 'PDF' && pdfUrl && <Box component='iframe' title='PDF report preview' src={pdfUrl} sx={{ width: '100%', height: 520, border: 0, mt: 2 }} />}
+          {!previewError && format === 'PDF' && pdfUrl && <Box component='iframe' title='PDF report preview' src={pdfUrl} className='pdf-preview-frame' />}
         </DialogContent>
         <DialogActions className='preview-dialog-actions'>
           <Button onClick={closePreview} className='back-button'>Back</Button>
-          <Button onClick={handleDownload} disabled={isDownloading} variant='contained' className='dialog-download-button'>{isDownloading ? 'Preparing…' : 'Download'}</Button>
+          <Button onClick={handleDownload} disabled={isDownloading} variant='contained' className='dialog-download-button' startIcon={<DownloadIcon />}>{isDownloading ? 'Preparing…' : 'Download'}</Button>
         </DialogActions>
       </Dialog>
     </Box>
