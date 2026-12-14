@@ -1,0 +1,4046 @@
+{
+  "reportTitle": "Production Summary Report",
+  "title": "Production Summary",
+  "columns": [
+    {
+      "header": "Production Line",
+      "key": "line",
+      "width": 18
+    },
+    {
+      "header": "Product",
+      "key": "product",
+      "width": 26
+    },
+    {
+      "header": "Planned Quantity",
+      "key": "planned",
+      "width": 20
+    },
+    {
+      "header": "Actual Quantity",
+      "key": "actual",
+      "width": 20
+    },
+    {
+      "header": "Efficiency (%)",
+      "key": "efficiency",
+      "width": 17
+    },
+    {
+      "header": "Status",
+      "key": "status",
+      "width": 18
+    }
+  ],
+  "rows": [
+    {
+      "line": "TEST-LINE-001",
+      "product": "501-row test product 001",
+      "planned": 837,
+      "actual": 745,
+      "efficiency": 89.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-002",
+      "product": "501-row test product 002",
+      "planned": 874,
+      "actual": 787,
+      "efficiency": 90.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-003",
+      "product": "501-row test product 003",
+      "planned": 911,
+      "actual": 829,
+      "efficiency": 91.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-004",
+      "product": "501-row test product 004",
+      "planned": 948,
+      "actual": 872,
+      "efficiency": 92.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-005",
+      "product": "501-row test product 005",
+      "planned": 985,
+      "actual": 916,
+      "efficiency": 93.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-006",
+      "product": "501-row test product 006",
+      "planned": 1022,
+      "actual": 961,
+      "efficiency": 94.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-007",
+      "product": "501-row test product 007",
+      "planned": 1059,
+      "actual": 1006,
+      "efficiency": 95.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-008",
+      "product": "501-row test product 008",
+      "planned": 1096,
+      "actual": 1052,
+      "efficiency": 96.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-009",
+      "product": "501-row test product 009",
+      "planned": 1133,
+      "actual": 1099,
+      "efficiency": 97.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-010",
+      "product": "501-row test product 010",
+      "planned": 1170,
+      "actual": 1147,
+      "efficiency": 98.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-011",
+      "product": "501-row test product 011",
+      "planned": 1207,
+      "actual": 1195,
+      "efficiency": 99.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-012",
+      "product": "501-row test product 012",
+      "planned": 1244,
+      "actual": 1244,
+      "efficiency": 100.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-013",
+      "product": "501-row test product 013",
+      "planned": 1281,
+      "actual": 1294,
+      "efficiency": 101.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-014",
+      "product": "501-row test product 014",
+      "planned": 1318,
+      "actual": 1344,
+      "efficiency": 102.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-015",
+      "product": "501-row test product 015",
+      "planned": 1355,
+      "actual": 1396,
+      "efficiency": 103.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-016",
+      "product": "501-row test product 016",
+      "planned": 1392,
+      "actual": 1448,
+      "efficiency": 104.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-017",
+      "product": "501-row test product 017",
+      "planned": 1429,
+      "actual": 1500,
+      "efficiency": 105.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-018",
+      "product": "501-row test product 018",
+      "planned": 1466,
+      "actual": 1554,
+      "efficiency": 106.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-019",
+      "product": "501-row test product 019",
+      "planned": 802,
+      "actual": 858,
+      "efficiency": 107.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-020",
+      "product": "501-row test product 020",
+      "planned": 839,
+      "actual": 906,
+      "efficiency": 108.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-021",
+      "product": "501-row test product 021",
+      "planned": 876,
+      "actual": 955,
+      "efficiency": 109.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-022",
+      "product": "501-row test product 022",
+      "planned": 913,
+      "actual": 1004,
+      "efficiency": 110.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-023",
+      "product": "501-row test product 023",
+      "planned": 950,
+      "actual": 1054,
+      "efficiency": 110.9,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-024",
+      "product": "501-row test product 024",
+      "planned": 987,
+      "actual": 1105,
+      "efficiency": 112.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-025",
+      "product": "501-row test product 025",
+      "planned": 1024,
+      "actual": 901,
+      "efficiency": 88.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-026",
+      "product": "501-row test product 026",
+      "planned": 1061,
+      "actual": 944,
+      "efficiency": 89.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-027",
+      "product": "501-row test product 027",
+      "planned": 1098,
+      "actual": 988,
+      "efficiency": 90.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-028",
+      "product": "501-row test product 028",
+      "planned": 1135,
+      "actual": 1033,
+      "efficiency": 91.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-029",
+      "product": "501-row test product 029",
+      "planned": 1172,
+      "actual": 1078,
+      "efficiency": 92.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-030",
+      "product": "501-row test product 030",
+      "planned": 1209,
+      "actual": 1124,
+      "efficiency": 93.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-031",
+      "product": "501-row test product 031",
+      "planned": 1246,
+      "actual": 1171,
+      "efficiency": 94.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-032",
+      "product": "501-row test product 032",
+      "planned": 1283,
+      "actual": 1219,
+      "efficiency": 95.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-033",
+      "product": "501-row test product 033",
+      "planned": 1320,
+      "actual": 1267,
+      "efficiency": 96.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-034",
+      "product": "501-row test product 034",
+      "planned": 1357,
+      "actual": 1316,
+      "efficiency": 97.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-035",
+      "product": "501-row test product 035",
+      "planned": 1394,
+      "actual": 1366,
+      "efficiency": 98.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-036",
+      "product": "501-row test product 036",
+      "planned": 1431,
+      "actual": 1417,
+      "efficiency": 99.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-037",
+      "product": "501-row test product 037",
+      "planned": 1468,
+      "actual": 1468,
+      "efficiency": 100.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-038",
+      "product": "501-row test product 038",
+      "planned": 804,
+      "actual": 812,
+      "efficiency": 101.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-039",
+      "product": "501-row test product 039",
+      "planned": 841,
+      "actual": 858,
+      "efficiency": 102.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-040",
+      "product": "501-row test product 040",
+      "planned": 878,
+      "actual": 904,
+      "efficiency": 103.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-041",
+      "product": "501-row test product 041",
+      "planned": 915,
+      "actual": 952,
+      "efficiency": 104.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-042",
+      "product": "501-row test product 042",
+      "planned": 952,
+      "actual": 1000,
+      "efficiency": 105.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-043",
+      "product": "501-row test product 043",
+      "planned": 989,
+      "actual": 1048,
+      "efficiency": 106.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-044",
+      "product": "501-row test product 044",
+      "planned": 1026,
+      "actual": 1098,
+      "efficiency": 107.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-045",
+      "product": "501-row test product 045",
+      "planned": 1063,
+      "actual": 1148,
+      "efficiency": 108.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-046",
+      "product": "501-row test product 046",
+      "planned": 1100,
+      "actual": 1199,
+      "efficiency": 109.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-047",
+      "product": "501-row test product 047",
+      "planned": 1137,
+      "actual": 1251,
+      "efficiency": 110.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-048",
+      "product": "501-row test product 048",
+      "planned": 1174,
+      "actual": 1303,
+      "efficiency": 111.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-049",
+      "product": "501-row test product 049",
+      "planned": 1211,
+      "actual": 1356,
+      "efficiency": 112.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-050",
+      "product": "501-row test product 050",
+      "planned": 1248,
+      "actual": 1098,
+      "efficiency": 88.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-051",
+      "product": "501-row test product 051",
+      "planned": 1285,
+      "actual": 1144,
+      "efficiency": 89.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-052",
+      "product": "501-row test product 052",
+      "planned": 1322,
+      "actual": 1190,
+      "efficiency": 90.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-053",
+      "product": "501-row test product 053",
+      "planned": 1359,
+      "actual": 1237,
+      "efficiency": 91.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-054",
+      "product": "501-row test product 054",
+      "planned": 1396,
+      "actual": 1284,
+      "efficiency": 92.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-055",
+      "product": "501-row test product 055",
+      "planned": 1433,
+      "actual": 1333,
+      "efficiency": 93.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-056",
+      "product": "501-row test product 056",
+      "planned": 1470,
+      "actual": 1382,
+      "efficiency": 94.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-057",
+      "product": "501-row test product 057",
+      "planned": 806,
+      "actual": 766,
+      "efficiency": 95.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-058",
+      "product": "501-row test product 058",
+      "planned": 843,
+      "actual": 809,
+      "efficiency": 96.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-059",
+      "product": "501-row test product 059",
+      "planned": 880,
+      "actual": 854,
+      "efficiency": 97.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-060",
+      "product": "501-row test product 060",
+      "planned": 917,
+      "actual": 899,
+      "efficiency": 98.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-061",
+      "product": "501-row test product 061",
+      "planned": 954,
+      "actual": 944,
+      "efficiency": 99.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-062",
+      "product": "501-row test product 062",
+      "planned": 991,
+      "actual": 991,
+      "efficiency": 100.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-063",
+      "product": "501-row test product 063",
+      "planned": 1028,
+      "actual": 1038,
+      "efficiency": 101.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-064",
+      "product": "501-row test product 064",
+      "planned": 1065,
+      "actual": 1086,
+      "efficiency": 102.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-065",
+      "product": "501-row test product 065",
+      "planned": 1102,
+      "actual": 1135,
+      "efficiency": 103.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-066",
+      "product": "501-row test product 066",
+      "planned": 1139,
+      "actual": 1185,
+      "efficiency": 104.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-067",
+      "product": "501-row test product 067",
+      "planned": 1176,
+      "actual": 1235,
+      "efficiency": 105.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-068",
+      "product": "501-row test product 068",
+      "planned": 1213,
+      "actual": 1286,
+      "efficiency": 106.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-069",
+      "product": "501-row test product 069",
+      "planned": 1250,
+      "actual": 1338,
+      "efficiency": 107.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-070",
+      "product": "501-row test product 070",
+      "planned": 1287,
+      "actual": 1390,
+      "efficiency": 108.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-071",
+      "product": "501-row test product 071",
+      "planned": 1324,
+      "actual": 1443,
+      "efficiency": 109.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-072",
+      "product": "501-row test product 072",
+      "planned": 1361,
+      "actual": 1497,
+      "efficiency": 110.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-073",
+      "product": "501-row test product 073",
+      "planned": 1398,
+      "actual": 1552,
+      "efficiency": 111.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-074",
+      "product": "501-row test product 074",
+      "planned": 1435,
+      "actual": 1607,
+      "efficiency": 112.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-075",
+      "product": "501-row test product 075",
+      "planned": 1472,
+      "actual": 1295,
+      "efficiency": 88.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-076",
+      "product": "501-row test product 076",
+      "planned": 808,
+      "actual": 719,
+      "efficiency": 89.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-077",
+      "product": "501-row test product 077",
+      "planned": 845,
+      "actual": 760,
+      "efficiency": 89.9,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-078",
+      "product": "501-row test product 078",
+      "planned": 882,
+      "actual": 803,
+      "efficiency": 91.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-079",
+      "product": "501-row test product 079",
+      "planned": 919,
+      "actual": 845,
+      "efficiency": 91.9,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-080",
+      "product": "501-row test product 080",
+      "planned": 956,
+      "actual": 889,
+      "efficiency": 93.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-081",
+      "product": "501-row test product 081",
+      "planned": 993,
+      "actual": 933,
+      "efficiency": 94.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-082",
+      "product": "501-row test product 082",
+      "planned": 1030,
+      "actual": 978,
+      "efficiency": 95.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-083",
+      "product": "501-row test product 083",
+      "planned": 1067,
+      "actual": 1024,
+      "efficiency": 96.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-084",
+      "product": "501-row test product 084",
+      "planned": 1104,
+      "actual": 1071,
+      "efficiency": 97.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-085",
+      "product": "501-row test product 085",
+      "planned": 1141,
+      "actual": 1118,
+      "efficiency": 98.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-086",
+      "product": "501-row test product 086",
+      "planned": 1178,
+      "actual": 1166,
+      "efficiency": 99.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-087",
+      "product": "501-row test product 087",
+      "planned": 1215,
+      "actual": 1215,
+      "efficiency": 100.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-088",
+      "product": "501-row test product 088",
+      "planned": 1252,
+      "actual": 1265,
+      "efficiency": 101.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-089",
+      "product": "501-row test product 089",
+      "planned": 1289,
+      "actual": 1315,
+      "efficiency": 102.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-090",
+      "product": "501-row test product 090",
+      "planned": 1326,
+      "actual": 1366,
+      "efficiency": 103.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-091",
+      "product": "501-row test product 091",
+      "planned": 1363,
+      "actual": 1418,
+      "efficiency": 104.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-092",
+      "product": "501-row test product 092",
+      "planned": 1400,
+      "actual": 1470,
+      "efficiency": 105.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-093",
+      "product": "501-row test product 093",
+      "planned": 1437,
+      "actual": 1523,
+      "efficiency": 106.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-094",
+      "product": "501-row test product 094",
+      "planned": 1474,
+      "actual": 1577,
+      "efficiency": 107.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-095",
+      "product": "501-row test product 095",
+      "planned": 810,
+      "actual": 875,
+      "efficiency": 108.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-096",
+      "product": "501-row test product 096",
+      "planned": 847,
+      "actual": 923,
+      "efficiency": 109.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-097",
+      "product": "501-row test product 097",
+      "planned": 884,
+      "actual": 972,
+      "efficiency": 110.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-098",
+      "product": "501-row test product 098",
+      "planned": 921,
+      "actual": 1022,
+      "efficiency": 111.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-099",
+      "product": "501-row test product 099",
+      "planned": 958,
+      "actual": 1073,
+      "efficiency": 112.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-100",
+      "product": "501-row test product 100",
+      "planned": 995,
+      "actual": 876,
+      "efficiency": 88.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-101",
+      "product": "501-row test product 101",
+      "planned": 1032,
+      "actual": 918,
+      "efficiency": 89.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-102",
+      "product": "501-row test product 102",
+      "planned": 1069,
+      "actual": 962,
+      "efficiency": 90.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-103",
+      "product": "501-row test product 103",
+      "planned": 1106,
+      "actual": 1006,
+      "efficiency": 91.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-104",
+      "product": "501-row test product 104",
+      "planned": 1143,
+      "actual": 1052,
+      "efficiency": 92.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-105",
+      "product": "501-row test product 105",
+      "planned": 1180,
+      "actual": 1097,
+      "efficiency": 93.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-106",
+      "product": "501-row test product 106",
+      "planned": 1217,
+      "actual": 1144,
+      "efficiency": 94.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-107",
+      "product": "501-row test product 107",
+      "planned": 1254,
+      "actual": 1191,
+      "efficiency": 95.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-108",
+      "product": "501-row test product 108",
+      "planned": 1291,
+      "actual": 1239,
+      "efficiency": 96.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-109",
+      "product": "501-row test product 109",
+      "planned": 1328,
+      "actual": 1288,
+      "efficiency": 97.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-110",
+      "product": "501-row test product 110",
+      "planned": 1365,
+      "actual": 1338,
+      "efficiency": 98.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-111",
+      "product": "501-row test product 111",
+      "planned": 1402,
+      "actual": 1388,
+      "efficiency": 99.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-112",
+      "product": "501-row test product 112",
+      "planned": 1439,
+      "actual": 1439,
+      "efficiency": 100.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-113",
+      "product": "501-row test product 113",
+      "planned": 1476,
+      "actual": 1491,
+      "efficiency": 101.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-114",
+      "product": "501-row test product 114",
+      "planned": 812,
+      "actual": 828,
+      "efficiency": 102.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-115",
+      "product": "501-row test product 115",
+      "planned": 849,
+      "actual": 874,
+      "efficiency": 102.9,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-116",
+      "product": "501-row test product 116",
+      "planned": 886,
+      "actual": 921,
+      "efficiency": 104.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-117",
+      "product": "501-row test product 117",
+      "planned": 923,
+      "actual": 969,
+      "efficiency": 105.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-118",
+      "product": "501-row test product 118",
+      "planned": 960,
+      "actual": 1018,
+      "efficiency": 106.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-119",
+      "product": "501-row test product 119",
+      "planned": 997,
+      "actual": 1067,
+      "efficiency": 107.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-120",
+      "product": "501-row test product 120",
+      "planned": 1034,
+      "actual": 1117,
+      "efficiency": 108.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-121",
+      "product": "501-row test product 121",
+      "planned": 1071,
+      "actual": 1167,
+      "efficiency": 109.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-122",
+      "product": "501-row test product 122",
+      "planned": 1108,
+      "actual": 1219,
+      "efficiency": 110.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-123",
+      "product": "501-row test product 123",
+      "planned": 1145,
+      "actual": 1271,
+      "efficiency": 111.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-124",
+      "product": "501-row test product 124",
+      "planned": 1182,
+      "actual": 1324,
+      "efficiency": 112.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-125",
+      "product": "501-row test product 125",
+      "planned": 1219,
+      "actual": 1073,
+      "efficiency": 88.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-126",
+      "product": "501-row test product 126",
+      "planned": 1256,
+      "actual": 1118,
+      "efficiency": 89.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-127",
+      "product": "501-row test product 127",
+      "planned": 1293,
+      "actual": 1164,
+      "efficiency": 90.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-128",
+      "product": "501-row test product 128",
+      "planned": 1330,
+      "actual": 1210,
+      "efficiency": 91.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-129",
+      "product": "501-row test product 129",
+      "planned": 1367,
+      "actual": 1258,
+      "efficiency": 92.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-130",
+      "product": "501-row test product 130",
+      "planned": 1404,
+      "actual": 1306,
+      "efficiency": 93.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-131",
+      "product": "501-row test product 131",
+      "planned": 1441,
+      "actual": 1355,
+      "efficiency": 94.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-132",
+      "product": "501-row test product 132",
+      "planned": 1478,
+      "actual": 1404,
+      "efficiency": 95.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-133",
+      "product": "501-row test product 133",
+      "planned": 814,
+      "actual": 781,
+      "efficiency": 95.9,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-134",
+      "product": "501-row test product 134",
+      "planned": 851,
+      "actual": 825,
+      "efficiency": 96.9,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-135",
+      "product": "501-row test product 135",
+      "planned": 888,
+      "actual": 870,
+      "efficiency": 98.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-136",
+      "product": "501-row test product 136",
+      "planned": 925,
+      "actual": 916,
+      "efficiency": 99.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-137",
+      "product": "501-row test product 137",
+      "planned": 962,
+      "actual": 962,
+      "efficiency": 100.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-138",
+      "product": "501-row test product 138",
+      "planned": 999,
+      "actual": 1009,
+      "efficiency": 101.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-139",
+      "product": "501-row test product 139",
+      "planned": 1036,
+      "actual": 1057,
+      "efficiency": 102.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-140",
+      "product": "501-row test product 140",
+      "planned": 1073,
+      "actual": 1105,
+      "efficiency": 103.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-141",
+      "product": "501-row test product 141",
+      "planned": 1110,
+      "actual": 1154,
+      "efficiency": 104.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-142",
+      "product": "501-row test product 142",
+      "planned": 1147,
+      "actual": 1204,
+      "efficiency": 105.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-143",
+      "product": "501-row test product 143",
+      "planned": 1184,
+      "actual": 1255,
+      "efficiency": 106.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-144",
+      "product": "501-row test product 144",
+      "planned": 1221,
+      "actual": 1306,
+      "efficiency": 107.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-145",
+      "product": "501-row test product 145",
+      "planned": 1258,
+      "actual": 1359,
+      "efficiency": 108.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-146",
+      "product": "501-row test product 146",
+      "planned": 1295,
+      "actual": 1412,
+      "efficiency": 109.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-147",
+      "product": "501-row test product 147",
+      "planned": 1332,
+      "actual": 1465,
+      "efficiency": 110.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-148",
+      "product": "501-row test product 148",
+      "planned": 1369,
+      "actual": 1520,
+      "efficiency": 111.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-149",
+      "product": "501-row test product 149",
+      "planned": 1406,
+      "actual": 1575,
+      "efficiency": 112.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-150",
+      "product": "501-row test product 150",
+      "planned": 1443,
+      "actual": 1270,
+      "efficiency": 88.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-151",
+      "product": "501-row test product 151",
+      "planned": 1480,
+      "actual": 1317,
+      "efficiency": 89.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-152",
+      "product": "501-row test product 152",
+      "planned": 816,
+      "actual": 734,
+      "efficiency": 90.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-153",
+      "product": "501-row test product 153",
+      "planned": 853,
+      "actual": 776,
+      "efficiency": 91.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-154",
+      "product": "501-row test product 154",
+      "planned": 890,
+      "actual": 819,
+      "efficiency": 92.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-155",
+      "product": "501-row test product 155",
+      "planned": 927,
+      "actual": 862,
+      "efficiency": 93.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-156",
+      "product": "501-row test product 156",
+      "planned": 964,
+      "actual": 906,
+      "efficiency": 94.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-157",
+      "product": "501-row test product 157",
+      "planned": 1001,
+      "actual": 951,
+      "efficiency": 95.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-158",
+      "product": "501-row test product 158",
+      "planned": 1038,
+      "actual": 996,
+      "efficiency": 96.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-159",
+      "product": "501-row test product 159",
+      "planned": 1075,
+      "actual": 1043,
+      "efficiency": 97.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-160",
+      "product": "501-row test product 160",
+      "planned": 1112,
+      "actual": 1090,
+      "efficiency": 98.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-161",
+      "product": "501-row test product 161",
+      "planned": 1149,
+      "actual": 1138,
+      "efficiency": 99.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-162",
+      "product": "501-row test product 162",
+      "planned": 1186,
+      "actual": 1186,
+      "efficiency": 100.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-163",
+      "product": "501-row test product 163",
+      "planned": 1223,
+      "actual": 1235,
+      "efficiency": 101.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-164",
+      "product": "501-row test product 164",
+      "planned": 1260,
+      "actual": 1285,
+      "efficiency": 102.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-165",
+      "product": "501-row test product 165",
+      "planned": 1297,
+      "actual": 1336,
+      "efficiency": 103.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-166",
+      "product": "501-row test product 166",
+      "planned": 1334,
+      "actual": 1387,
+      "efficiency": 104.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-167",
+      "product": "501-row test product 167",
+      "planned": 1371,
+      "actual": 1440,
+      "efficiency": 105.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-168",
+      "product": "501-row test product 168",
+      "planned": 1408,
+      "actual": 1492,
+      "efficiency": 106.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-169",
+      "product": "501-row test product 169",
+      "planned": 1445,
+      "actual": 1546,
+      "efficiency": 107.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-170",
+      "product": "501-row test product 170",
+      "planned": 1482,
+      "actual": 1601,
+      "efficiency": 108.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-171",
+      "product": "501-row test product 171",
+      "planned": 818,
+      "actual": 892,
+      "efficiency": 109.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-172",
+      "product": "501-row test product 172",
+      "planned": 855,
+      "actual": 941,
+      "efficiency": 110.1,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-173",
+      "product": "501-row test product 173",
+      "planned": 892,
+      "actual": 990,
+      "efficiency": 111.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-174",
+      "product": "501-row test product 174",
+      "planned": 929,
+      "actual": 1040,
+      "efficiency": 111.9,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-175",
+      "product": "501-row test product 175",
+      "planned": 966,
+      "actual": 850,
+      "efficiency": 88.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-176",
+      "product": "501-row test product 176",
+      "planned": 1003,
+      "actual": 893,
+      "efficiency": 89.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-177",
+      "product": "501-row test product 177",
+      "planned": 1040,
+      "actual": 936,
+      "efficiency": 90.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-178",
+      "product": "501-row test product 178",
+      "planned": 1077,
+      "actual": 980,
+      "efficiency": 91.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-179",
+      "product": "501-row test product 179",
+      "planned": 1114,
+      "actual": 1025,
+      "efficiency": 92.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-180",
+      "product": "501-row test product 180",
+      "planned": 1151,
+      "actual": 1070,
+      "efficiency": 93.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-181",
+      "product": "501-row test product 181",
+      "planned": 1188,
+      "actual": 1117,
+      "efficiency": 94.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-182",
+      "product": "501-row test product 182",
+      "planned": 1225,
+      "actual": 1164,
+      "efficiency": 95.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-183",
+      "product": "501-row test product 183",
+      "planned": 1262,
+      "actual": 1212,
+      "efficiency": 96.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-184",
+      "product": "501-row test product 184",
+      "planned": 1299,
+      "actual": 1260,
+      "efficiency": 97.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-185",
+      "product": "501-row test product 185",
+      "planned": 1336,
+      "actual": 1309,
+      "efficiency": 98.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-186",
+      "product": "501-row test product 186",
+      "planned": 1373,
+      "actual": 1359,
+      "efficiency": 99.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-187",
+      "product": "501-row test product 187",
+      "planned": 1410,
+      "actual": 1410,
+      "efficiency": 100.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-188",
+      "product": "501-row test product 188",
+      "planned": 1447,
+      "actual": 1461,
+      "efficiency": 101.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-189",
+      "product": "501-row test product 189",
+      "planned": 1484,
+      "actual": 1514,
+      "efficiency": 102.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-190",
+      "product": "501-row test product 190",
+      "planned": 820,
+      "actual": 845,
+      "efficiency": 103.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-191",
+      "product": "501-row test product 191",
+      "planned": 857,
+      "actual": 891,
+      "efficiency": 104.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-192",
+      "product": "501-row test product 192",
+      "planned": 894,
+      "actual": 939,
+      "efficiency": 105.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-193",
+      "product": "501-row test product 193",
+      "planned": 931,
+      "actual": 987,
+      "efficiency": 106.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-194",
+      "product": "501-row test product 194",
+      "planned": 968,
+      "actual": 1036,
+      "efficiency": 107.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-195",
+      "product": "501-row test product 195",
+      "planned": 1005,
+      "actual": 1085,
+      "efficiency": 108.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-196",
+      "product": "501-row test product 196",
+      "planned": 1042,
+      "actual": 1136,
+      "efficiency": 109.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-197",
+      "product": "501-row test product 197",
+      "planned": 1079,
+      "actual": 1187,
+      "efficiency": 110.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-198",
+      "product": "501-row test product 198",
+      "planned": 1116,
+      "actual": 1239,
+      "efficiency": 111.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-199",
+      "product": "501-row test product 199",
+      "planned": 1153,
+      "actual": 1291,
+      "efficiency": 112.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-200",
+      "product": "501-row test product 200",
+      "planned": 1190,
+      "actual": 1047,
+      "efficiency": 88.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-201",
+      "product": "501-row test product 201",
+      "planned": 1227,
+      "actual": 1092,
+      "efficiency": 89.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-202",
+      "product": "501-row test product 202",
+      "planned": 1264,
+      "actual": 1138,
+      "efficiency": 90.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-203",
+      "product": "501-row test product 203",
+      "planned": 1301,
+      "actual": 1184,
+      "efficiency": 91.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-204",
+      "product": "501-row test product 204",
+      "planned": 1338,
+      "actual": 1231,
+      "efficiency": 92.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-205",
+      "product": "501-row test product 205",
+      "planned": 1375,
+      "actual": 1279,
+      "efficiency": 93.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-206",
+      "product": "501-row test product 206",
+      "planned": 1412,
+      "actual": 1327,
+      "efficiency": 94.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-207",
+      "product": "501-row test product 207",
+      "planned": 1449,
+      "actual": 1377,
+      "efficiency": 95.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-208",
+      "product": "501-row test product 208",
+      "planned": 1486,
+      "actual": 1427,
+      "efficiency": 96.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-209",
+      "product": "501-row test product 209",
+      "planned": 822,
+      "actual": 797,
+      "efficiency": 97.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-210",
+      "product": "501-row test product 210",
+      "planned": 859,
+      "actual": 842,
+      "efficiency": 98.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-211",
+      "product": "501-row test product 211",
+      "planned": 896,
+      "actual": 887,
+      "efficiency": 99.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-212",
+      "product": "501-row test product 212",
+      "planned": 933,
+      "actual": 933,
+      "efficiency": 100.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-213",
+      "product": "501-row test product 213",
+      "planned": 970,
+      "actual": 980,
+      "efficiency": 101.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-214",
+      "product": "501-row test product 214",
+      "planned": 1007,
+      "actual": 1027,
+      "efficiency": 102.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-215",
+      "product": "501-row test product 215",
+      "planned": 1044,
+      "actual": 1075,
+      "efficiency": 103.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-216",
+      "product": "501-row test product 216",
+      "planned": 1081,
+      "actual": 1124,
+      "efficiency": 104.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-217",
+      "product": "501-row test product 217",
+      "planned": 1118,
+      "actual": 1174,
+      "efficiency": 105.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-218",
+      "product": "501-row test product 218",
+      "planned": 1155,
+      "actual": 1224,
+      "efficiency": 106.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-219",
+      "product": "501-row test product 219",
+      "planned": 1192,
+      "actual": 1275,
+      "efficiency": 107.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-220",
+      "product": "501-row test product 220",
+      "planned": 1229,
+      "actual": 1327,
+      "efficiency": 108.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-221",
+      "product": "501-row test product 221",
+      "planned": 1266,
+      "actual": 1380,
+      "efficiency": 109.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-222",
+      "product": "501-row test product 222",
+      "planned": 1303,
+      "actual": 1433,
+      "efficiency": 110.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-223",
+      "product": "501-row test product 223",
+      "planned": 1340,
+      "actual": 1487,
+      "efficiency": 111.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-224",
+      "product": "501-row test product 224",
+      "planned": 1377,
+      "actual": 1542,
+      "efficiency": 112.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-225",
+      "product": "501-row test product 225",
+      "planned": 1414,
+      "actual": 1244,
+      "efficiency": 88.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-226",
+      "product": "501-row test product 226",
+      "planned": 1451,
+      "actual": 1291,
+      "efficiency": 89.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-227",
+      "product": "501-row test product 227",
+      "planned": 1488,
+      "actual": 1339,
+      "efficiency": 90.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-228",
+      "product": "501-row test product 228",
+      "planned": 824,
+      "actual": 750,
+      "efficiency": 91.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-229",
+      "product": "501-row test product 229",
+      "planned": 861,
+      "actual": 792,
+      "efficiency": 92.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-230",
+      "product": "501-row test product 230",
+      "planned": 898,
+      "actual": 835,
+      "efficiency": 93.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-231",
+      "product": "501-row test product 231",
+      "planned": 935,
+      "actual": 879,
+      "efficiency": 94.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-232",
+      "product": "501-row test product 232",
+      "planned": 972,
+      "actual": 923,
+      "efficiency": 95.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-233",
+      "product": "501-row test product 233",
+      "planned": 1009,
+      "actual": 969,
+      "efficiency": 96.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-234",
+      "product": "501-row test product 234",
+      "planned": 1046,
+      "actual": 1015,
+      "efficiency": 97.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-235",
+      "product": "501-row test product 235",
+      "planned": 1083,
+      "actual": 1061,
+      "efficiency": 98.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-236",
+      "product": "501-row test product 236",
+      "planned": 1120,
+      "actual": 1109,
+      "efficiency": 99.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-237",
+      "product": "501-row test product 237",
+      "planned": 1157,
+      "actual": 1157,
+      "efficiency": 100.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-238",
+      "product": "501-row test product 238",
+      "planned": 1194,
+      "actual": 1206,
+      "efficiency": 101.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-239",
+      "product": "501-row test product 239",
+      "planned": 1231,
+      "actual": 1256,
+      "efficiency": 102.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-240",
+      "product": "501-row test product 240",
+      "planned": 1268,
+      "actual": 1306,
+      "efficiency": 103.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-241",
+      "product": "501-row test product 241",
+      "planned": 1305,
+      "actual": 1357,
+      "efficiency": 104.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-242",
+      "product": "501-row test product 242",
+      "planned": 1342,
+      "actual": 1409,
+      "efficiency": 105.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-243",
+      "product": "501-row test product 243",
+      "planned": 1379,
+      "actual": 1462,
+      "efficiency": 106.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-244",
+      "product": "501-row test product 244",
+      "planned": 1416,
+      "actual": 1515,
+      "efficiency": 107.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-245",
+      "product": "501-row test product 245",
+      "planned": 1453,
+      "actual": 1569,
+      "efficiency": 108.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-246",
+      "product": "501-row test product 246",
+      "planned": 1490,
+      "actual": 1624,
+      "efficiency": 109.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-247",
+      "product": "501-row test product 247",
+      "planned": 826,
+      "actual": 909,
+      "efficiency": 110.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-248",
+      "product": "501-row test product 248",
+      "planned": 863,
+      "actual": 958,
+      "efficiency": 111.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-249",
+      "product": "501-row test product 249",
+      "planned": 900,
+      "actual": 1008,
+      "efficiency": 112.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-250",
+      "product": "501-row test product 250",
+      "planned": 937,
+      "actual": 825,
+      "efficiency": 88.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-251",
+      "product": "501-row test product 251",
+      "planned": 974,
+      "actual": 867,
+      "efficiency": 89.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-252",
+      "product": "501-row test product 252",
+      "planned": 1011,
+      "actual": 910,
+      "efficiency": 90.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-253",
+      "product": "501-row test product 253",
+      "planned": 1048,
+      "actual": 954,
+      "efficiency": 91.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-254",
+      "product": "501-row test product 254",
+      "planned": 1085,
+      "actual": 998,
+      "efficiency": 92.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-255",
+      "product": "501-row test product 255",
+      "planned": 1122,
+      "actual": 1043,
+      "efficiency": 93.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-256",
+      "product": "501-row test product 256",
+      "planned": 1159,
+      "actual": 1089,
+      "efficiency": 94.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-257",
+      "product": "501-row test product 257",
+      "planned": 1196,
+      "actual": 1136,
+      "efficiency": 95.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-258",
+      "product": "501-row test product 258",
+      "planned": 1233,
+      "actual": 1184,
+      "efficiency": 96.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-259",
+      "product": "501-row test product 259",
+      "planned": 1270,
+      "actual": 1232,
+      "efficiency": 97.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-260",
+      "product": "501-row test product 260",
+      "planned": 1307,
+      "actual": 1281,
+      "efficiency": 98.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-261",
+      "product": "501-row test product 261",
+      "planned": 1344,
+      "actual": 1331,
+      "efficiency": 99.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-262",
+      "product": "501-row test product 262",
+      "planned": 1381,
+      "actual": 1381,
+      "efficiency": 100.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-263",
+      "product": "501-row test product 263",
+      "planned": 1418,
+      "actual": 1432,
+      "efficiency": 101.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-264",
+      "product": "501-row test product 264",
+      "planned": 1455,
+      "actual": 1484,
+      "efficiency": 102.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-265",
+      "product": "501-row test product 265",
+      "planned": 1492,
+      "actual": 1537,
+      "efficiency": 103.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-266",
+      "product": "501-row test product 266",
+      "planned": 828,
+      "actual": 861,
+      "efficiency": 104.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-267",
+      "product": "501-row test product 267",
+      "planned": 865,
+      "actual": 908,
+      "efficiency": 105.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-268",
+      "product": "501-row test product 268",
+      "planned": 902,
+      "actual": 956,
+      "efficiency": 106.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-269",
+      "product": "501-row test product 269",
+      "planned": 939,
+      "actual": 1005,
+      "efficiency": 107.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-270",
+      "product": "501-row test product 270",
+      "planned": 976,
+      "actual": 1054,
+      "efficiency": 108.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-271",
+      "product": "501-row test product 271",
+      "planned": 1013,
+      "actual": 1104,
+      "efficiency": 109.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-272",
+      "product": "501-row test product 272",
+      "planned": 1050,
+      "actual": 1155,
+      "efficiency": 110.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-273",
+      "product": "501-row test product 273",
+      "planned": 1087,
+      "actual": 1207,
+      "efficiency": 111.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-274",
+      "product": "501-row test product 274",
+      "planned": 1124,
+      "actual": 1259,
+      "efficiency": 112.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-275",
+      "product": "501-row test product 275",
+      "planned": 1161,
+      "actual": 1022,
+      "efficiency": 88.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-276",
+      "product": "501-row test product 276",
+      "planned": 1198,
+      "actual": 1066,
+      "efficiency": 89.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-277",
+      "product": "501-row test product 277",
+      "planned": 1235,
+      "actual": 1112,
+      "efficiency": 90.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-278",
+      "product": "501-row test product 278",
+      "planned": 1272,
+      "actual": 1158,
+      "efficiency": 91.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-279",
+      "product": "501-row test product 279",
+      "planned": 1309,
+      "actual": 1204,
+      "efficiency": 92.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-280",
+      "product": "501-row test product 280",
+      "planned": 1346,
+      "actual": 1252,
+      "efficiency": 93.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-281",
+      "product": "501-row test product 281",
+      "planned": 1383,
+      "actual": 1300,
+      "efficiency": 94.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-282",
+      "product": "501-row test product 282",
+      "planned": 1420,
+      "actual": 1349,
+      "efficiency": 95.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-283",
+      "product": "501-row test product 283",
+      "planned": 1457,
+      "actual": 1399,
+      "efficiency": 96.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-284",
+      "product": "501-row test product 284",
+      "planned": 1494,
+      "actual": 1449,
+      "efficiency": 97.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-285",
+      "product": "501-row test product 285",
+      "planned": 830,
+      "actual": 813,
+      "efficiency": 98.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-286",
+      "product": "501-row test product 286",
+      "planned": 867,
+      "actual": 858,
+      "efficiency": 99.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-287",
+      "product": "501-row test product 287",
+      "planned": 904,
+      "actual": 904,
+      "efficiency": 100.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-288",
+      "product": "501-row test product 288",
+      "planned": 941,
+      "actual": 950,
+      "efficiency": 101.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-289",
+      "product": "501-row test product 289",
+      "planned": 978,
+      "actual": 998,
+      "efficiency": 102.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-290",
+      "product": "501-row test product 290",
+      "planned": 1015,
+      "actual": 1045,
+      "efficiency": 103.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-291",
+      "product": "501-row test product 291",
+      "planned": 1052,
+      "actual": 1094,
+      "efficiency": 104.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-292",
+      "product": "501-row test product 292",
+      "planned": 1089,
+      "actual": 1143,
+      "efficiency": 105.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-293",
+      "product": "501-row test product 293",
+      "planned": 1126,
+      "actual": 1194,
+      "efficiency": 106.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-294",
+      "product": "501-row test product 294",
+      "planned": 1163,
+      "actual": 1244,
+      "efficiency": 107.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-295",
+      "product": "501-row test product 295",
+      "planned": 1200,
+      "actual": 1296,
+      "efficiency": 108.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-296",
+      "product": "501-row test product 296",
+      "planned": 1237,
+      "actual": 1348,
+      "efficiency": 109.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-297",
+      "product": "501-row test product 297",
+      "planned": 1274,
+      "actual": 1401,
+      "efficiency": 110.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-298",
+      "product": "501-row test product 298",
+      "planned": 1311,
+      "actual": 1455,
+      "efficiency": 111.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-299",
+      "product": "501-row test product 299",
+      "planned": 1348,
+      "actual": 1510,
+      "efficiency": 112.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-300",
+      "product": "501-row test product 300",
+      "planned": 1385,
+      "actual": 1219,
+      "efficiency": 88.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-301",
+      "product": "501-row test product 301",
+      "planned": 1422,
+      "actual": 1266,
+      "efficiency": 89.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-302",
+      "product": "501-row test product 302",
+      "planned": 1459,
+      "actual": 1313,
+      "efficiency": 90.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-303",
+      "product": "501-row test product 303",
+      "planned": 1496,
+      "actual": 1361,
+      "efficiency": 91.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-304",
+      "product": "501-row test product 304",
+      "planned": 832,
+      "actual": 765,
+      "efficiency": 91.9,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-305",
+      "product": "501-row test product 305",
+      "planned": 869,
+      "actual": 808,
+      "efficiency": 93.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-306",
+      "product": "501-row test product 306",
+      "planned": 906,
+      "actual": 852,
+      "efficiency": 94.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-307",
+      "product": "501-row test product 307",
+      "planned": 943,
+      "actual": 896,
+      "efficiency": 95.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-308",
+      "product": "501-row test product 308",
+      "planned": 980,
+      "actual": 941,
+      "efficiency": 96.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-309",
+      "product": "501-row test product 309",
+      "planned": 1017,
+      "actual": 986,
+      "efficiency": 97.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-310",
+      "product": "501-row test product 310",
+      "planned": 1054,
+      "actual": 1033,
+      "efficiency": 98.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-311",
+      "product": "501-row test product 311",
+      "planned": 1091,
+      "actual": 1080,
+      "efficiency": 99.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-312",
+      "product": "501-row test product 312",
+      "planned": 1128,
+      "actual": 1128,
+      "efficiency": 100.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-313",
+      "product": "501-row test product 313",
+      "planned": 1165,
+      "actual": 1177,
+      "efficiency": 101.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-314",
+      "product": "501-row test product 314",
+      "planned": 1202,
+      "actual": 1226,
+      "efficiency": 102.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-315",
+      "product": "501-row test product 315",
+      "planned": 1239,
+      "actual": 1276,
+      "efficiency": 103.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-316",
+      "product": "501-row test product 316",
+      "planned": 1276,
+      "actual": 1327,
+      "efficiency": 104.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-317",
+      "product": "501-row test product 317",
+      "planned": 1313,
+      "actual": 1379,
+      "efficiency": 105.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-318",
+      "product": "501-row test product 318",
+      "planned": 1350,
+      "actual": 1431,
+      "efficiency": 106.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-319",
+      "product": "501-row test product 319",
+      "planned": 1387,
+      "actual": 1484,
+      "efficiency": 107.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-320",
+      "product": "501-row test product 320",
+      "planned": 1424,
+      "actual": 1538,
+      "efficiency": 108.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-321",
+      "product": "501-row test product 321",
+      "planned": 1461,
+      "actual": 1592,
+      "efficiency": 109.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-322",
+      "product": "501-row test product 322",
+      "planned": 1498,
+      "actual": 1648,
+      "efficiency": 110.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-323",
+      "product": "501-row test product 323",
+      "planned": 834,
+      "actual": 926,
+      "efficiency": 111.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-324",
+      "product": "501-row test product 324",
+      "planned": 871,
+      "actual": 976,
+      "efficiency": 112.1,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-325",
+      "product": "501-row test product 325",
+      "planned": 908,
+      "actual": 799,
+      "efficiency": 88.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-326",
+      "product": "501-row test product 326",
+      "planned": 945,
+      "actual": 841,
+      "efficiency": 89.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-327",
+      "product": "501-row test product 327",
+      "planned": 982,
+      "actual": 884,
+      "efficiency": 90.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-328",
+      "product": "501-row test product 328",
+      "planned": 1019,
+      "actual": 927,
+      "efficiency": 91.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-329",
+      "product": "501-row test product 329",
+      "planned": 1056,
+      "actual": 972,
+      "efficiency": 92.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-330",
+      "product": "501-row test product 330",
+      "planned": 1093,
+      "actual": 1016,
+      "efficiency": 93.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-331",
+      "product": "501-row test product 331",
+      "planned": 1130,
+      "actual": 1062,
+      "efficiency": 94.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-332",
+      "product": "501-row test product 332",
+      "planned": 1167,
+      "actual": 1109,
+      "efficiency": 95.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-333",
+      "product": "501-row test product 333",
+      "planned": 1204,
+      "actual": 1156,
+      "efficiency": 96.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-334",
+      "product": "501-row test product 334",
+      "planned": 1241,
+      "actual": 1204,
+      "efficiency": 97.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-335",
+      "product": "501-row test product 335",
+      "planned": 1278,
+      "actual": 1252,
+      "efficiency": 98.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-336",
+      "product": "501-row test product 336",
+      "planned": 1315,
+      "actual": 1302,
+      "efficiency": 99.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-337",
+      "product": "501-row test product 337",
+      "planned": 1352,
+      "actual": 1352,
+      "efficiency": 100.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-338",
+      "product": "501-row test product 338",
+      "planned": 1389,
+      "actual": 1403,
+      "efficiency": 101.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-339",
+      "product": "501-row test product 339",
+      "planned": 1426,
+      "actual": 1455,
+      "efficiency": 102.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-340",
+      "product": "501-row test product 340",
+      "planned": 1463,
+      "actual": 1507,
+      "efficiency": 103.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-341",
+      "product": "501-row test product 341",
+      "planned": 1500,
+      "actual": 1560,
+      "efficiency": 104.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-342",
+      "product": "501-row test product 342",
+      "planned": 836,
+      "actual": 878,
+      "efficiency": 105.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-343",
+      "product": "501-row test product 343",
+      "planned": 873,
+      "actual": 925,
+      "efficiency": 106.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-344",
+      "product": "501-row test product 344",
+      "planned": 910,
+      "actual": 974,
+      "efficiency": 107.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-345",
+      "product": "501-row test product 345",
+      "planned": 947,
+      "actual": 1023,
+      "efficiency": 108.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-346",
+      "product": "501-row test product 346",
+      "planned": 984,
+      "actual": 1073,
+      "efficiency": 109.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-347",
+      "product": "501-row test product 347",
+      "planned": 1021,
+      "actual": 1123,
+      "efficiency": 110.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-348",
+      "product": "501-row test product 348",
+      "planned": 1058,
+      "actual": 1174,
+      "efficiency": 111.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-349",
+      "product": "501-row test product 349",
+      "planned": 1095,
+      "actual": 1226,
+      "efficiency": 112.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-350",
+      "product": "501-row test product 350",
+      "planned": 1132,
+      "actual": 996,
+      "efficiency": 88.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-351",
+      "product": "501-row test product 351",
+      "planned": 1169,
+      "actual": 1040,
+      "efficiency": 89.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-352",
+      "product": "501-row test product 352",
+      "planned": 1206,
+      "actual": 1085,
+      "efficiency": 90.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-353",
+      "product": "501-row test product 353",
+      "planned": 1243,
+      "actual": 1131,
+      "efficiency": 91.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-354",
+      "product": "501-row test product 354",
+      "planned": 1280,
+      "actual": 1178,
+      "efficiency": 92.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-355",
+      "product": "501-row test product 355",
+      "planned": 1317,
+      "actual": 1225,
+      "efficiency": 93.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-356",
+      "product": "501-row test product 356",
+      "planned": 1354,
+      "actual": 1273,
+      "efficiency": 94.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-357",
+      "product": "501-row test product 357",
+      "planned": 1391,
+      "actual": 1321,
+      "efficiency": 95.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-358",
+      "product": "501-row test product 358",
+      "planned": 1428,
+      "actual": 1371,
+      "efficiency": 96.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-359",
+      "product": "501-row test product 359",
+      "planned": 1465,
+      "actual": 1421,
+      "efficiency": 97.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-360",
+      "product": "501-row test product 360",
+      "planned": 801,
+      "actual": 785,
+      "efficiency": 98.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-361",
+      "product": "501-row test product 361",
+      "planned": 838,
+      "actual": 830,
+      "efficiency": 99.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-362",
+      "product": "501-row test product 362",
+      "planned": 875,
+      "actual": 875,
+      "efficiency": 100.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-363",
+      "product": "501-row test product 363",
+      "planned": 912,
+      "actual": 921,
+      "efficiency": 101.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-364",
+      "product": "501-row test product 364",
+      "planned": 949,
+      "actual": 968,
+      "efficiency": 102.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-365",
+      "product": "501-row test product 365",
+      "planned": 986,
+      "actual": 1016,
+      "efficiency": 103.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-366",
+      "product": "501-row test product 366",
+      "planned": 1023,
+      "actual": 1064,
+      "efficiency": 104.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-367",
+      "product": "501-row test product 367",
+      "planned": 1060,
+      "actual": 1113,
+      "efficiency": 105.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-368",
+      "product": "501-row test product 368",
+      "planned": 1097,
+      "actual": 1163,
+      "efficiency": 106.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-369",
+      "product": "501-row test product 369",
+      "planned": 1134,
+      "actual": 1213,
+      "efficiency": 107.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-370",
+      "product": "501-row test product 370",
+      "planned": 1171,
+      "actual": 1265,
+      "efficiency": 108.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-371",
+      "product": "501-row test product 371",
+      "planned": 1208,
+      "actual": 1317,
+      "efficiency": 109.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-372",
+      "product": "501-row test product 372",
+      "planned": 1245,
+      "actual": 1370,
+      "efficiency": 110.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-373",
+      "product": "501-row test product 373",
+      "planned": 1282,
+      "actual": 1423,
+      "efficiency": 111.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-374",
+      "product": "501-row test product 374",
+      "planned": 1319,
+      "actual": 1477,
+      "efficiency": 112.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-375",
+      "product": "501-row test product 375",
+      "planned": 1356,
+      "actual": 1193,
+      "efficiency": 88.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-376",
+      "product": "501-row test product 376",
+      "planned": 1393,
+      "actual": 1240,
+      "efficiency": 89.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-377",
+      "product": "501-row test product 377",
+      "planned": 1430,
+      "actual": 1287,
+      "efficiency": 90.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-378",
+      "product": "501-row test product 378",
+      "planned": 1467,
+      "actual": 1335,
+      "efficiency": 91.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-379",
+      "product": "501-row test product 379",
+      "planned": 803,
+      "actual": 739,
+      "efficiency": 92.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-380",
+      "product": "501-row test product 380",
+      "planned": 840,
+      "actual": 781,
+      "efficiency": 93.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-381",
+      "product": "501-row test product 381",
+      "planned": 877,
+      "actual": 824,
+      "efficiency": 94.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-382",
+      "product": "501-row test product 382",
+      "planned": 914,
+      "actual": 868,
+      "efficiency": 95.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-383",
+      "product": "501-row test product 383",
+      "planned": 951,
+      "actual": 913,
+      "efficiency": 96.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-384",
+      "product": "501-row test product 384",
+      "planned": 988,
+      "actual": 958,
+      "efficiency": 97.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-385",
+      "product": "501-row test product 385",
+      "planned": 1025,
+      "actual": 1004,
+      "efficiency": 98.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-386",
+      "product": "501-row test product 386",
+      "planned": 1062,
+      "actual": 1051,
+      "efficiency": 99.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-387",
+      "product": "501-row test product 387",
+      "planned": 1099,
+      "actual": 1099,
+      "efficiency": 100.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-388",
+      "product": "501-row test product 388",
+      "planned": 1136,
+      "actual": 1147,
+      "efficiency": 101.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-389",
+      "product": "501-row test product 389",
+      "planned": 1173,
+      "actual": 1196,
+      "efficiency": 102.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-390",
+      "product": "501-row test product 390",
+      "planned": 1210,
+      "actual": 1246,
+      "efficiency": 103.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-391",
+      "product": "501-row test product 391",
+      "planned": 1247,
+      "actual": 1297,
+      "efficiency": 104.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-392",
+      "product": "501-row test product 392",
+      "planned": 1284,
+      "actual": 1348,
+      "efficiency": 105.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-393",
+      "product": "501-row test product 393",
+      "planned": 1321,
+      "actual": 1400,
+      "efficiency": 106.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-394",
+      "product": "501-row test product 394",
+      "planned": 1358,
+      "actual": 1453,
+      "efficiency": 107.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-395",
+      "product": "501-row test product 395",
+      "planned": 1395,
+      "actual": 1507,
+      "efficiency": 108.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-396",
+      "product": "501-row test product 396",
+      "planned": 1432,
+      "actual": 1561,
+      "efficiency": 109.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-397",
+      "product": "501-row test product 397",
+      "planned": 1469,
+      "actual": 1616,
+      "efficiency": 110.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-398",
+      "product": "501-row test product 398",
+      "planned": 805,
+      "actual": 894,
+      "efficiency": 111.1,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-399",
+      "product": "501-row test product 399",
+      "planned": 842,
+      "actual": 943,
+      "efficiency": 112.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-400",
+      "product": "501-row test product 400",
+      "planned": 879,
+      "actual": 774,
+      "efficiency": 88.1,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-401",
+      "product": "501-row test product 401",
+      "planned": 916,
+      "actual": 815,
+      "efficiency": 89.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-402",
+      "product": "501-row test product 402",
+      "planned": 953,
+      "actual": 858,
+      "efficiency": 90.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-403",
+      "product": "501-row test product 403",
+      "planned": 990,
+      "actual": 901,
+      "efficiency": 91.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-404",
+      "product": "501-row test product 404",
+      "planned": 1027,
+      "actual": 945,
+      "efficiency": 92.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-405",
+      "product": "501-row test product 405",
+      "planned": 1064,
+      "actual": 990,
+      "efficiency": 93.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-406",
+      "product": "501-row test product 406",
+      "planned": 1101,
+      "actual": 1035,
+      "efficiency": 94.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-407",
+      "product": "501-row test product 407",
+      "planned": 1138,
+      "actual": 1081,
+      "efficiency": 95.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-408",
+      "product": "501-row test product 408",
+      "planned": 1175,
+      "actual": 1128,
+      "efficiency": 96.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-409",
+      "product": "501-row test product 409",
+      "planned": 1212,
+      "actual": 1176,
+      "efficiency": 97.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-410",
+      "product": "501-row test product 410",
+      "planned": 1249,
+      "actual": 1224,
+      "efficiency": 98.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-411",
+      "product": "501-row test product 411",
+      "planned": 1286,
+      "actual": 1273,
+      "efficiency": 99.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-412",
+      "product": "501-row test product 412",
+      "planned": 1323,
+      "actual": 1323,
+      "efficiency": 100.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-413",
+      "product": "501-row test product 413",
+      "planned": 1360,
+      "actual": 1374,
+      "efficiency": 101.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-414",
+      "product": "501-row test product 414",
+      "planned": 1397,
+      "actual": 1425,
+      "efficiency": 102.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-415",
+      "product": "501-row test product 415",
+      "planned": 1434,
+      "actual": 1477,
+      "efficiency": 103.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-416",
+      "product": "501-row test product 416",
+      "planned": 1471,
+      "actual": 1530,
+      "efficiency": 104.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-417",
+      "product": "501-row test product 417",
+      "planned": 807,
+      "actual": 847,
+      "efficiency": 105.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-418",
+      "product": "501-row test product 418",
+      "planned": 844,
+      "actual": 895,
+      "efficiency": 106.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-419",
+      "product": "501-row test product 419",
+      "planned": 881,
+      "actual": 943,
+      "efficiency": 107.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-420",
+      "product": "501-row test product 420",
+      "planned": 918,
+      "actual": 991,
+      "efficiency": 108.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-421",
+      "product": "501-row test product 421",
+      "planned": 955,
+      "actual": 1041,
+      "efficiency": 109.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-422",
+      "product": "501-row test product 422",
+      "planned": 992,
+      "actual": 1091,
+      "efficiency": 110.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-423",
+      "product": "501-row test product 423",
+      "planned": 1029,
+      "actual": 1142,
+      "efficiency": 111.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-424",
+      "product": "501-row test product 424",
+      "planned": 1066,
+      "actual": 1194,
+      "efficiency": 112.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-425",
+      "product": "501-row test product 425",
+      "planned": 1103,
+      "actual": 971,
+      "efficiency": 88.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-426",
+      "product": "501-row test product 426",
+      "planned": 1140,
+      "actual": 1015,
+      "efficiency": 89.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-427",
+      "product": "501-row test product 427",
+      "planned": 1177,
+      "actual": 1059,
+      "efficiency": 90.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-428",
+      "product": "501-row test product 428",
+      "planned": 1214,
+      "actual": 1105,
+      "efficiency": 91.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-429",
+      "product": "501-row test product 429",
+      "planned": 1251,
+      "actual": 1151,
+      "efficiency": 92.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-430",
+      "product": "501-row test product 430",
+      "planned": 1288,
+      "actual": 1198,
+      "efficiency": 93.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-431",
+      "product": "501-row test product 431",
+      "planned": 1325,
+      "actual": 1246,
+      "efficiency": 94.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-432",
+      "product": "501-row test product 432",
+      "planned": 1362,
+      "actual": 1294,
+      "efficiency": 95.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-433",
+      "product": "501-row test product 433",
+      "planned": 1399,
+      "actual": 1343,
+      "efficiency": 96.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-434",
+      "product": "501-row test product 434",
+      "planned": 1436,
+      "actual": 1393,
+      "efficiency": 97.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-435",
+      "product": "501-row test product 435",
+      "planned": 1473,
+      "actual": 1444,
+      "efficiency": 98.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-436",
+      "product": "501-row test product 436",
+      "planned": 809,
+      "actual": 801,
+      "efficiency": 99.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-437",
+      "product": "501-row test product 437",
+      "planned": 846,
+      "actual": 846,
+      "efficiency": 100.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-438",
+      "product": "501-row test product 438",
+      "planned": 883,
+      "actual": 892,
+      "efficiency": 101.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-439",
+      "product": "501-row test product 439",
+      "planned": 920,
+      "actual": 938,
+      "efficiency": 102.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-440",
+      "product": "501-row test product 440",
+      "planned": 957,
+      "actual": 986,
+      "efficiency": 103.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-441",
+      "product": "501-row test product 441",
+      "planned": 994,
+      "actual": 1034,
+      "efficiency": 104.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-442",
+      "product": "501-row test product 442",
+      "planned": 1031,
+      "actual": 1083,
+      "efficiency": 105.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-443",
+      "product": "501-row test product 443",
+      "planned": 1068,
+      "actual": 1132,
+      "efficiency": 106.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-444",
+      "product": "501-row test product 444",
+      "planned": 1105,
+      "actual": 1182,
+      "efficiency": 107.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-445",
+      "product": "501-row test product 445",
+      "planned": 1142,
+      "actual": 1233,
+      "efficiency": 108.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-446",
+      "product": "501-row test product 446",
+      "planned": 1179,
+      "actual": 1285,
+      "efficiency": 109.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-447",
+      "product": "501-row test product 447",
+      "planned": 1216,
+      "actual": 1338,
+      "efficiency": 110.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-448",
+      "product": "501-row test product 448",
+      "planned": 1253,
+      "actual": 1391,
+      "efficiency": 111.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-449",
+      "product": "501-row test product 449",
+      "planned": 1290,
+      "actual": 1445,
+      "efficiency": 112.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-450",
+      "product": "501-row test product 450",
+      "planned": 1327,
+      "actual": 1168,
+      "efficiency": 88.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-451",
+      "product": "501-row test product 451",
+      "planned": 1364,
+      "actual": 1214,
+      "efficiency": 89.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-452",
+      "product": "501-row test product 452",
+      "planned": 1401,
+      "actual": 1261,
+      "efficiency": 90.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-453",
+      "product": "501-row test product 453",
+      "planned": 1438,
+      "actual": 1309,
+      "efficiency": 91.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-454",
+      "product": "501-row test product 454",
+      "planned": 1475,
+      "actual": 1357,
+      "efficiency": 92.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-455",
+      "product": "501-row test product 455",
+      "planned": 811,
+      "actual": 754,
+      "efficiency": 93.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-456",
+      "product": "501-row test product 456",
+      "planned": 848,
+      "actual": 797,
+      "efficiency": 94.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-457",
+      "product": "501-row test product 457",
+      "planned": 885,
+      "actual": 841,
+      "efficiency": 95.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-458",
+      "product": "501-row test product 458",
+      "planned": 922,
+      "actual": 885,
+      "efficiency": 96.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-459",
+      "product": "501-row test product 459",
+      "planned": 959,
+      "actual": 930,
+      "efficiency": 97.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-460",
+      "product": "501-row test product 460",
+      "planned": 996,
+      "actual": 976,
+      "efficiency": 98.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-461",
+      "product": "501-row test product 461",
+      "planned": 1033,
+      "actual": 1023,
+      "efficiency": 99.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-462",
+      "product": "501-row test product 462",
+      "planned": 1070,
+      "actual": 1070,
+      "efficiency": 100.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-463",
+      "product": "501-row test product 463",
+      "planned": 1107,
+      "actual": 1118,
+      "efficiency": 101.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-464",
+      "product": "501-row test product 464",
+      "planned": 1144,
+      "actual": 1167,
+      "efficiency": 102.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-465",
+      "product": "501-row test product 465",
+      "planned": 1181,
+      "actual": 1216,
+      "efficiency": 103.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-466",
+      "product": "501-row test product 466",
+      "planned": 1218,
+      "actual": 1267,
+      "efficiency": 104.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-467",
+      "product": "501-row test product 467",
+      "planned": 1255,
+      "actual": 1318,
+      "efficiency": 105.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-468",
+      "product": "501-row test product 468",
+      "planned": 1292,
+      "actual": 1370,
+      "efficiency": 106.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-469",
+      "product": "501-row test product 469",
+      "planned": 1329,
+      "actual": 1422,
+      "efficiency": 107.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-470",
+      "product": "501-row test product 470",
+      "planned": 1366,
+      "actual": 1475,
+      "efficiency": 108.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-471",
+      "product": "501-row test product 471",
+      "planned": 1403,
+      "actual": 1529,
+      "efficiency": 109.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-472",
+      "product": "501-row test product 472",
+      "planned": 1440,
+      "actual": 1584,
+      "efficiency": 110.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-473",
+      "product": "501-row test product 473",
+      "planned": 1477,
+      "actual": 1639,
+      "efficiency": 111.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-474",
+      "product": "501-row test product 474",
+      "planned": 813,
+      "actual": 911,
+      "efficiency": 112.1,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-475",
+      "product": "501-row test product 475",
+      "planned": 850,
+      "actual": 748,
+      "efficiency": 88.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-476",
+      "product": "501-row test product 476",
+      "planned": 887,
+      "actual": 789,
+      "efficiency": 89.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-477",
+      "product": "501-row test product 477",
+      "planned": 924,
+      "actual": 832,
+      "efficiency": 90.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-478",
+      "product": "501-row test product 478",
+      "planned": 961,
+      "actual": 875,
+      "efficiency": 91.1,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-479",
+      "product": "501-row test product 479",
+      "planned": 998,
+      "actual": 918,
+      "efficiency": 92.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-480",
+      "product": "501-row test product 480",
+      "planned": 1035,
+      "actual": 963,
+      "efficiency": 93.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-481",
+      "product": "501-row test product 481",
+      "planned": 1072,
+      "actual": 1008,
+      "efficiency": 94.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-482",
+      "product": "501-row test product 482",
+      "planned": 1109,
+      "actual": 1054,
+      "efficiency": 95.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-483",
+      "product": "501-row test product 483",
+      "planned": 1146,
+      "actual": 1100,
+      "efficiency": 96.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-484",
+      "product": "501-row test product 484",
+      "planned": 1183,
+      "actual": 1148,
+      "efficiency": 97.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-485",
+      "product": "501-row test product 485",
+      "planned": 1220,
+      "actual": 1196,
+      "efficiency": 98.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-486",
+      "product": "501-row test product 486",
+      "planned": 1257,
+      "actual": 1244,
+      "efficiency": 99.0,
+      "status": "On target"
+    },
+    {
+      "line": "TEST-LINE-487",
+      "product": "501-row test product 487",
+      "planned": 1294,
+      "actual": 1294,
+      "efficiency": 100.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-488",
+      "product": "501-row test product 488",
+      "planned": 1331,
+      "actual": 1344,
+      "efficiency": 101.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-489",
+      "product": "501-row test product 489",
+      "planned": 1368,
+      "actual": 1395,
+      "efficiency": 102.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-490",
+      "product": "501-row test product 490",
+      "planned": 1405,
+      "actual": 1447,
+      "efficiency": 103.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-491",
+      "product": "501-row test product 491",
+      "planned": 1442,
+      "actual": 1500,
+      "efficiency": 104.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-492",
+      "product": "501-row test product 492",
+      "planned": 1479,
+      "actual": 1553,
+      "efficiency": 105.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-493",
+      "product": "501-row test product 493",
+      "planned": 815,
+      "actual": 864,
+      "efficiency": 106.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-494",
+      "product": "501-row test product 494",
+      "planned": 852,
+      "actual": 912,
+      "efficiency": 107.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-495",
+      "product": "501-row test product 495",
+      "planned": 889,
+      "actual": 960,
+      "efficiency": 108.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-496",
+      "product": "501-row test product 496",
+      "planned": 926,
+      "actual": 1009,
+      "efficiency": 109.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-497",
+      "product": "501-row test product 497",
+      "planned": 963,
+      "actual": 1059,
+      "efficiency": 110.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-498",
+      "product": "501-row test product 498",
+      "planned": 1000,
+      "actual": 1110,
+      "efficiency": 111.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-499",
+      "product": "501-row test product 499",
+      "planned": 1037,
+      "actual": 1161,
+      "efficiency": 112.0,
+      "status": "Ahead"
+    },
+    {
+      "line": "TEST-LINE-500",
+      "product": "501-row test product 500",
+      "planned": 1074,
+      "actual": 945,
+      "efficiency": 88.0,
+      "status": "Below plan"
+    },
+    {
+      "line": "TEST-LINE-501",
+      "product": "501-row test product 501",
+      "planned": 1111,
+      "actual": 989,
+      "efficiency": 89.0,
+      "status": "Below plan"
+    }
+  ]
+}
