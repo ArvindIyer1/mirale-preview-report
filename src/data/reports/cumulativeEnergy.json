@@ -1,0 +1,9 @@
+{
+  "title": "Cumulative Energy Report",
+  "columns": [
+    { "header": "Report", "key": "report" }
+  ],
+  "rows": [
+    { "report": "Mock export data" }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Shift Summary",
+  "columns": [
+    { "header": "Shift", "key": "shift" },
+    { "header": "Supervisor", "key": "supervisor" },
+    { "header": "Completed Units", "key": "completed" }
+  ],
+  "rows": [
+    { "shift": "Morning", "supervisor": "A. Kumar", "completed": 2480 },
+    { "shift": "Evening", "supervisor": "R. Sharma", "completed": 2314 }
+  ]
+}

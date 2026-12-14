@@ -1,0 +1,24 @@
+{
+  "reportTitle": "Production Summary Report",
+  "title": "Production Summary",
+  "columns": [
+    { "header": "Production Line", "key": "line", "width": 18 },
+    { "header": "Product", "key": "product", "width": 26 },
+    { "header": "Planned Quantity", "key": "planned", "width": 20 },
+    { "header": "Actual Quantity", "key": "actual", "width": 20 },
+    { "header": "Efficiency (%)", "key": "efficiency", "width": 17 },
+    { "header": "Status", "key": "status", "width": 18 }
+  ],
+  "rows": [
+    { "line": "Line 01", "product": "Control Panel A1", "planned": 1200, "actual": 1168, "efficiency": 97.3, "status": "On target" },
+    { "line": "Line 02", "product": "Smart Sensor S4", "planned": 950, "actual": 912, "efficiency": 96.0, "status": "On target" },
+    { "line": "Line 03", "product": "Motor Drive M2", "planned": 780, "actual": 701, "efficiency": 89.9, "status": "Below plan" },
+    { "line": "Line 04", "product": "Gateway Unit G5", "planned": 640, "actual": 652, "efficiency": 101.9, "status": "On target" },
+    { "line": "Line 05", "product": "Power Module P8", "planned": 1100, "actual": 1045, "efficiency": 95.0, "status": "On target" },
+    { "line": "Line 06", "product": "Display Unit D3", "planned": 520, "actual": 468, "efficiency": 90.0, "status": "Below plan" },
+    { "line": "Line 07", "product": "Relay Assembly R2", "planned": 860, "actual": 838, "efficiency": 97.4, "status": "On target" },
+    { "line": "Line 08", "product": "Industrial Hub H1", "planned": 430, "actual": 447, "efficiency": 104.0, "status": "Ahead" },
+    { "line": "Line 09", "product": "Valve Controller V6", "planned": 700, "actual": 683, "efficiency": 97.6, "status": "On target" },
+    { "line": "Line 10", "product": "Safety Module X2", "planned": 590, "actual": 531, "efficiency": 90.0, "status": "Below plan" }
+  ]
+}

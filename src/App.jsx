@@ -3,26 +3,12 @@ import { useSnackbar } from 'notistack';
 import DownloadIcon from '@mui/icons-material/Download';
 import {
   Box, Button, CircularProgress, Container, Dialog, DialogActions, DialogContent,
-  DialogTitle, FormControl, MenuItem, Paper, Select, Table, TableBody, TableCell,
-  TableContainer, TableHead, TableRow, Typography,
+  FormControl, MenuItem, Paper, Select, Typography,
 } from '@mui/material';
-import { createPdfBlob, downloadPdf, downloadPdfBlob, downloadXlsx, prepareReport, productionTables, REPORT_TITLE } from './reportExport.js';
+import { REPORT_TITLE, reportData } from './data/reports/index.js';
+import { createPdfBlob, createXlsxArtifact, downloadPdf, downloadPdfBlob, downloadXlsx, downloadXlsxBuffer, prepareReport } from './reportExport.js';
+import useXlsxPreview from './XlsxPreview.jsx';
 import './App.css';
-
-const productionRows = [
-  { line: 'Line 01', product: 'Control Panel A1', planned: 1200, actual: 1168, efficiency: 97.3, status: 'On target' },
-  { line: 'Line 02', product: 'Smart Sensor S4', planned: 950, actual: 912, efficiency: 96.0, status: 'On target' },
-  { line: 'Line 03', product: 'Motor Drive M2', planned: 780, actual: 701, efficiency: 89.9, status: 'Below plan' },
-  { line: 'Line 04', product: 'Gateway Unit G5', planned: 640, actual: 652, efficiency: 101.9, status: 'On target' },
-  { line: 'Line 05', product: 'Power Module P8', planned: 1100, actual: 1045, efficiency: 95.0, status: 'On target' },
-  { line: 'Line 06', product: 'Display Unit D3', planned: 520, actual: 468, efficiency: 90.0, status: 'Below plan' },
-  { line: 'Line 07', product: 'Relay Assembly R2', planned: 860, actual: 838, efficiency: 97.4, status: 'On target' },
-  { line: 'Line 08', product: 'Industrial Hub H1', planned: 430, actual: 447, efficiency: 104.0, status: 'Ahead' },
-  { line: 'Line 09', product: 'Valve Controller V6', planned: 700, actual: 683, efficiency: 97.6, status: 'On target' },
-  { line: 'Line 10', product: 'Safety Module X2', planned: 590, actual: 531, efficiency: 90.0, status: 'Below plan' },
-];
-
-const excludedReports = ['Cumulative Energy Report', 'Operator Assignments'];
 
 function App() {
   const [format, setFormat] = useState('PDF');
@@ -33,18 +19,22 @@ function App() {
   const [preparedTables, setPreparedTables] = useState(null);
   const [pdfBlob, setPdfBlob] = useState(null);
   const [pdfUrl, setPdfUrl] = useState(null);
+  const [xlsxBuffer, setXlsxBuffer] = useState(null);
+  const [xlsxSheets, setXlsxSheets] = useState(null);
   const [previewError, setPreviewError] = useState(false);
   const generationId = useRef(0);
   const { enqueueSnackbar } = useSnackbar();
+  const excludedReports = Object.keys(reportData).filter((name) => name !== REPORT_TITLE);
   const canPreview = !excludedReports.includes(reportType);
-  const reportSource = reportType === REPORT_TITLE
-    ? productionTables.map((table, index) => ({ ...table, rows: index === 0 ? productionRows : table.rows }))
-    : [{ title: reportType, columns: [{ header: 'Report', key: 'report' }], rows: [{ report: 'Mock export data' }] }];
+  const xlsxPreview = useXlsxPreview(xlsxSheets);
+  const reportSource = reportData[reportType];
 
   const releasePreview = () => {
     if (pdfUrl) URL.revokeObjectURL(pdfUrl);
     setPdfUrl(null);
     setPdfBlob(null);
+    setXlsxBuffer(null);
+    setXlsxSheets(null);
     setPreparedTables(null);
     setIsGenerating(false);
     setPreviewError(false);
@@ -67,6 +57,8 @@ function App() {
     setIsGenerating(true);
     setPreparedTables(null);
     setPdfBlob(null);
+    setXlsxBuffer(null);
+    setXlsxSheets(null);
     setPreviewError(false);
     setPreviewOpen(true);
     try {
@@ -74,9 +66,15 @@ function App() {
       setPreparedTables(prepared);
       let nextPdfUrl = null;
       if (format === 'PDF') {
-        const blob = await createPdfBlob(prepared);
+        const blob = await createPdfBlob(prepared, REPORT_TITLE);
         nextPdfUrl = URL.createObjectURL(blob);
         if (generationId.current === activeGeneration) setPdfBlob(blob);
+      } else {
+        const artifact = await createXlsxArtifact(prepared);
+        if (generationId.current === activeGeneration) {
+          setXlsxBuffer(artifact.buffer);
+          setXlsxSheets(artifact.sheets);
+        }
       }
       if (generationId.current !== activeGeneration) {
         if (nextPdfUrl) URL.revokeObjectURL(nextPdfUrl);
@@ -97,9 +95,10 @@ function App() {
     setIsDownloading(true);
     try {
       const data = preparedTables || prepareReport(reportSource);
-      if (format === 'XLSX') await downloadXlsx(data);
+      if (format === 'XLSX' && previewOpen && xlsxBuffer) downloadXlsxBuffer(xlsxBuffer);
+      else if (format === 'XLSX') await downloadXlsx(data);
       else if (previewOpen && pdfBlob) downloadPdfBlob(pdfBlob);
-      else await downloadPdf(data);
+      else await downloadPdf(data, REPORT_TITLE);
     } catch {
       enqueueSnackbar(`Unable to generate the ${format} report. Please try again.`, { variant: 'error' });
     } finally {
@@ -158,44 +157,16 @@ function App() {
         onClose={closePreview}
         fullWidth
         maxWidth='xl'
-        aria-label={format === 'PDF' ? 'PDF report preview' : undefined}
-        aria-labelledby={format === 'XLSX' ? 'preview-dialog-title' : undefined}
-        className={`preview-dialog ${format === 'PDF' ? 'pdf-preview-dialog' : ''}`}
+        aria-label={`${format} report preview`}
+        className={`preview-dialog ${format === 'PDF' ? 'pdf-preview-dialog' : 'xlsx-preview-dialog'}`}
       >
-        {format === 'XLSX' && (
-          <DialogTitle id='preview-dialog-title' className='preview-dialog-title'>
-            <Box className='dialog-heading'>
-              <Box>
-                <Typography component='h2' className='dialog-report-title'>{REPORT_TITLE}</Typography>
-                <Typography component='p' className='dialog-format'>Preview format: {format}</Typography>
-              </Box>
-              <Typography component='span' className='dialog-row-count'>{preparedTables?.[0]?.rows.length || 0} production lines</Typography>
-            </Box>
-          </DialogTitle>
-        )}
         <DialogContent className='preview-dialog-content' dividers>
           {isGenerating ? <Box className='table-empty-state'><CircularProgress /><Typography>Preparing report preview…</Typography></Box> : null}
           {!isGenerating && previewError && <Box className='table-empty-state'><Typography component='p'>Unable to generate the report preview. Please try again.</Typography></Box>}
           {!isGenerating && !previewError && preparedTables?.every((table) => tableRowCount(table) === 0) && (
             <Box className='table-empty-state'><Typography component='p'>No report data is available for this report.</Typography></Box>
           )}
-          {!isGenerating && !previewError && format === 'XLSX' && preparedTables?.map((table, tableIndex) => {
-            const rows = table.rows.slice(0, 500);
-            return (
-              <Box key={`${table.title}-${tableIndex}`} sx={{ mb: 3 }}>
-                <Typography component='h3' variant='h6'>{table.title}</Typography>
-                <TableContainer className='preview-table-container'>
-                  <Table aria-label={`${table.title} report`} size='medium' stickyHeader>
-                    <TableHead><TableRow>{table.columns.map((column) => <TableCell key={column.key}>{column.header}</TableCell>)}</TableRow></TableHead>
-                    <TableBody>{rows.map((row, rowIndex) => <TableRow key={`${table.title}-${rowIndex}`} hover>
-                      {table.columns.map((column) => <TableCell key={column.key}>{String(row[column.key] ?? '')}</TableCell>)}
-                    </TableRow>)}</TableBody>
-                  </Table>
-                </TableContainer>
-                {table.rows.length > 500 && <Typography component='p'>Showing first 500 of {table.rows.length} rows. Download the file for all rows.</Typography>}
-              </Box>
-            );
-          })}
+          {!isGenerating && !previewError && format === 'XLSX' && xlsxPreview}
           {!previewError && format === 'PDF' && pdfUrl && <Box component='iframe' title='PDF report preview' src={pdfUrl} className='pdf-preview-frame' />}
         </DialogContent>
         <DialogActions className='preview-dialog-actions'>

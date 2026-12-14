@@ -1,0 +1,9 @@
+{
+  "title": "Operator Assignments",
+  "columns": [
+    { "header": "Report", "key": "report" }
+  ],
+  "rows": [
+    { "report": "Mock export data" }
+  ]
+}

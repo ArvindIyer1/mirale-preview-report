@@ -195,6 +195,16 @@
   overflow: hidden;
 }
 
+.xlsx-preview-dialog .MuiDialog-paper {
+  display: flex;
+  width: calc(100vw - 32px);
+  max-width: 1536px;
+  height: calc(100vh - 32px);
+  max-height: 1100px;
+  margin: 16px;
+  overflow: hidden;
+}
+
 .preview-dialog-title.MuiDialogTitle-root {
   padding: 22px 28px 20px;
   border-bottom: 1px solid #e5eaf2;
@@ -249,6 +259,119 @@
 
 .pdf-preview-dialog .table-empty-state {
   flex: 1 1 auto;
+}
+
+.xlsx-preview-dialog .preview-dialog-content.MuiDialogContent-root {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.xlsx-preview-shell {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  color: #263445;
+}
+
+.xlsx-grid-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  background: #ffffff;
+}
+
+.xlsx-grid {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  font-size: 0.84rem;
+}
+
+.xlsx-row-number-column {
+  width: 48px;
+}
+
+.xlsx-grid th,
+.xlsx-grid td {
+  height: 30px;
+  padding: 4px 8px;
+  border-right: 1px solid #e5eaf2;
+  border-bottom: 1px solid #e5eaf2;
+  white-space: nowrap;
+}
+
+.xlsx-grid td {
+  min-width: 60px;
+  color: #263445;
+  background: #ffffff;
+}
+
+.xlsx-grid thead th {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  height: 30px;
+  background: #f3f7fd;
+  color: #64748b;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.xlsx-grid .xlsx-grid-corner {
+  left: 0;
+  z-index: 3;
+  min-width: 48px;
+}
+
+.xlsx-grid .xlsx-row-heading {
+  position: sticky;
+  z-index: 1;
+  left: 0;
+  min-width: 48px;
+  background: #f8fafd;
+  color: #64748b;
+  font-size: 0.76rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.xlsx-grid .xlsx-column-heading {
+  min-width: 60px;
+}
+
+.xlsx-sheet-tabs {
+  display: flex;
+  flex: 0 0 auto;
+  min-height: 44px;
+  align-items: stretch;
+  overflow-x: auto;
+  border-top: 1px solid #e5eaf2;
+  background: #f8fafd;
+}
+
+.xlsx-sheet-tab.MuiButton-root {
+  min-width: 100px;
+  border-right: 1px solid #e5eaf2;
+  border-radius: 0;
+  color: #64748b;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: none;
+}
+
+.xlsx-sheet-tab.MuiButton-root.active {
+  border-bottom: 2px solid #2065d1;
+  background: #ffffff;
+  color: #2065d1;
+  font-weight: 600;
 }
 
 .preview-dialog-content .MuiTypography-h6 {
@@ -422,7 +545,17 @@
     margin: 8px;
   }
 
+  .xlsx-preview-dialog .MuiDialog-paper {
+    width: calc(100vw - 16px);
+    height: calc(100vh - 16px);
+    margin: 8px;
+  }
+
   .pdf-preview-dialog .preview-dialog-content.MuiDialogContent-root {
+    padding: 0;
+  }
+
+  .xlsx-preview-dialog .preview-dialog-content.MuiDialogContent-root {
     padding: 0;
   }
 
