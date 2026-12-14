@@ -1,66 +1,130 @@
-# MirAIe PROFACTORY Report Preview Before Download
+# MirAIe PROFACTORY — Report Preview Before Download
 
-## Project overview
+A standalone React prototype demonstrating PDF and XLSX report preview and download workflows for MirAIe PROFACTORY.
 
-This standalone prototype demonstrates report preview and export for a production summary report.
+## Project Overview
 
-**Important:** This project uses mock data and is not integrated with the actual MirAIe PROFACTORY application. It does not establish production permissions, data contracts, or exact parity with existing exports.
+This project demonstrates a report preview experience that allows users to review report data before downloading it in PDF or XLSX format.
 
-## Technology stack
+The prototype includes a preview dialog, report downloads, a 500-row preview limit, and support for multiple tables or sheets.
 
-- React 17.0.2 and React DOM 17.0.2
-- JavaScript and JSX, with Vite 5
+**Note:** This is a standalone prototype built using mock data. It is not integrated with the actual MirAIe PROFACTORY application and does not establish production API integration, permissions, data contracts, or exact parity with existing exports.
+
+## Demo
+
+- **Live Demo:** [https://mirale-preview-report.vercel.app/](https://mirale-preview-report.vercel.app/)
+- **GitHub Repository:** [mirale-preview-report](https://github.com/ArvindIyer1/mirale-preview-report)
+
+## Screenshots
+
+### PDF Preview
+
+The generated PDF is displayed directly in the preview dialog.
+
+<img width="1910" height="873" alt="image" src="https://github.com/user-attachments/assets/8b62c79e-68b3-46a0-aba9-a33156e877df" />
+
+
+### XLSX Preview
+
+Report data is displayed in a spreadsheet-style preview.
+<img width="1908" height="879" alt="image" src="https://github.com/user-attachments/assets/d43e38b6-72fc-4118-993a-59118dfb3ada" />
+
+### Preview Download Workflow
+
+Users can download the report directly from the preview interface.
+<img width="1906" height="868" alt="Screenshot 2026-12-14 at 7 36 33 PM" src="https://github.com/user-attachments/assets/b1d965fb-6118-4a92-b232-d90deba5e301" />
+
+
+## Features
+
+- PDF and XLSX format selection.
+- Preview dialog before downloading.
+- Embedded PDF preview.
+- HTML table preview for report data.
+- PDF and XLSX downloads.
+- Direct Save / Export without opening the preview.
+- Back and Download actions in the preview dialog.
+- Loading, empty, and error feedback.
+- 500-row preview limit applied independently to each table or sheet.
+- Full dataset retained for downloads.
+- Multi-table preview and export in source order.
+- Preview hidden for Cumulative Energy Report and Operator Assignments while direct Save / Export remains available.
+
+## Technology Stack
+
+- React 17.0.2
+- JavaScript and JSX
+- Vite 5
 - Material UI v5
-- pdfmake for PDF generation
-- `@mui/x-internal-exceljs-fork` for XLSX generation
-- file-saver for downloads
-- notistack for error notifications
-- Existing package dependencies also include axios, lodash, and moment
+- pdfmake
+- `@mui/x-internal-exceljs-fork`
+- file-saver
+- notistack
+- axios, lodash, and moment
 
-## Features implemented
+## Getting Started
 
-- PDF and XLSX format selection
-- Preview dialog with HTML tables for report data
-- Embedded PDF preview for PDF format
-- PDF and XLSX downloads from the prepared report data
-- Direct Save / Export without opening preview
-- Back and Download actions in the preview dialog
-- Loading, empty, and error feedback
-- HTML and embedded PDF previews limited to the first 500 rows per table, with the full row count shown when capped
-- Multi-table preview and export in source order
-- Preview hidden for Cumulative Energy Report and Operator Assignments while direct Save / Export remains available
-- Object URL cleanup when PDF previews are replaced or closed
+### Prerequisites
 
-## Installation
+- Node.js
+- npm
 
-Install the dependencies declared in `package.json`:
+### Installation
 
-```sh
+Clone the repository:
+
+```bash
+git clone https://github.com/ArvindIyer1/mirale-preview-report.git
+cd mirale-preview-report
+```
+
+Install dependencies:
+
+```bash
 npm install
 ```
 
-## Run locally
+### Run Locally
 
-```sh
+```bash
 npm run dev
 ```
 
-Open the local URL printed by Vite in your browser.
+Open the local URL provided by Vite in your browser.
 
-## Build
+### Production Build
 
-```sh
+```bash
 npm run build
 ```
 
-## Testing instructions
+### Lint
 
-There is no automated test suite configured in `package.json`. To verify the prototype manually, follow the cases in [TEST_CASES.md](./TEST_CASES.md). For a production environment, also verify browser PDF embedding and downloaded files in the target browsers.
+```bash
+npm run lint
+```
 
-## Known limitations
+## Testing
 
-- The report data and report choices are mock data; no production API or application integration is included.
-- Only a sample production summary report is represented. The other report options are mock placeholders used to demonstrate that preview is excluded while direct export remains available.
-- The preview row cap is applied independently to each table. Downloads contain every prepared row.
-- Browser behavior for embedded PDF viewing depends on the browser's built-in PDF support.
-- Production authorization behavior and exact parity with the existing application's export output cannot be established without its codebase and data source.
+Manual functional testing was performed using the Brave browser.
+
+Test cases and recorded outcomes are documented in [TEST_CASES.md](TEST_CASES.md).
+
+The verified functionality includes PDF and XLSX preview and download workflows, the 500-row preview limit, and multi-table ordering.
+
+Build and lint checks completed successfully.
+
+## Test Data
+
+The application uses mock JSON data to demonstrate the report preview functionality.
+
+A temporary 501-row dataset was used to verify the preview limit. The original demo dataset was restored after testing.
+
+## Known Limitations
+
+- The prototype uses mock data and is not connected to the production application.
+- Only a sample Production Summary report is represented with actual sample data.
+
+## Project Status
+
+The standalone report preview prototype has been implemented and tested against the available mock data.
