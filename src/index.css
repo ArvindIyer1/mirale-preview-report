@@ -20,6 +20,22 @@ body {
   margin: 0;
 }
 
+.notistack-SnackbarContainer.report-toast-container {
+  top: 24px !important;
+  right: 24px !important;
+  z-index: 1500;
+}
+
+@media (max-width: 600px) {
+  .notistack-SnackbarContainer.report-toast-container {
+    top: 12px !important;
+    right: 12px !important;
+    left: 12px !important;
+    width: auto;
+    max-width: calc(100% - 24px);
+  }
+}
+
 button,
 input,
 select {

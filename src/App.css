@@ -179,6 +179,14 @@
   background: #f3f7fd;
 }
 
+.preview-button.MuiButton-root .MuiSvgIcon-root,
+.save-button.MuiButton-root .MuiSvgIcon-root,
+.back-button.MuiButton-root .MuiSvgIcon-root,
+.dialog-download-button.MuiButton-root .MuiSvgIcon-root {
+  flex-shrink: 0;
+  font-size: 18px;
+}
+
 .preview-dialog .MuiDialog-paper {
   border: 1px solid #e5eaf2;
   border-radius: 8px;

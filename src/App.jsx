@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSnackbar } from 'notistack';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import DownloadIcon from '@mui/icons-material/Download';
+import VisibilityIcon from '@mui/icons-material/Visibility';
 import {
   Box, Button, CircularProgress, Container, Dialog, DialogActions, DialogContent,
   FormControl, MenuItem, Paper, Select, Typography,
@@ -23,6 +25,7 @@ function App() {
   const [xlsxSheets, setXlsxSheets] = useState(null);
   const [previewError, setPreviewError] = useState(false);
   const generationId = useRef(0);
+  const downloadInProgress = useRef(false);
   const { enqueueSnackbar } = useSnackbar();
   const excludedReports = Object.keys(reportData).filter((name) => name !== REPORT_TITLE);
   const canPreview = !excludedReports.includes(reportType);
@@ -82,7 +85,7 @@ function App() {
     } catch {
       if (generationId.current === activeGeneration) {
         setPreviewError(true);
-        enqueueSnackbar('Unable to generate the report preview. Please try again.', { variant: 'error' });
+        enqueueSnackbar('Unable to generate the report preview. Please try again.', { variant: 'error', autoHideDuration: 5000 });
       }
     } finally {
       if (generationId.current === activeGeneration) setIsGenerating(false);
@@ -90,15 +93,23 @@ function App() {
   };
 
   const handleDownload = async () => {
+    if (downloadInProgress.current) return;
+    downloadInProgress.current = true;
     setIsDownloading(true);
+    const downloadFormat = format;
     try {
       const data = preparedTables || prepareReport(reportSource);
-      if (format === 'XLSX' && previewOpen && xlsxBuffer) downloadXlsxBuffer(xlsxBuffer);
-      else if (format === 'XLSX') await downloadXlsx(data);
+      if (downloadFormat === 'XLSX' && previewOpen && xlsxBuffer) downloadXlsxBuffer(xlsxBuffer);
+      else if (downloadFormat === 'XLSX') await downloadXlsx(data);
       else await downloadPdf(data, REPORT_TITLE);
+      enqueueSnackbar(
+        downloadFormat === 'XLSX' ? 'Excel report downloaded successfully.' : 'PDF downloaded successfully.',
+        { variant: 'success' },
+      );
     } catch {
-      enqueueSnackbar(`Unable to generate the ${format} report. Please try again.`, { variant: 'error' });
+      enqueueSnackbar(`Unable to generate the ${downloadFormat} report. Please try again.`, { variant: 'error', autoHideDuration: 5000 });
     } finally {
+      downloadInProgress.current = false;
       setIsDownloading(false);
     }
   };
@@ -140,10 +151,10 @@ function App() {
                 </Select>
               </FormControl>
             </Box>
-            {canPreview && <Button variant='contained' color='primary' className='preview-button' disabled={isGenerating} onClick={handlePreview}>
+            {canPreview && <Button variant='contained' color='primary' className='preview-button' disabled={isGenerating} onClick={handlePreview} startIcon={<VisibilityIcon />}>
               {isGenerating ? 'Preparing…' : 'Preview'}
             </Button>}
-            <Button variant='outlined' className='save-button' disabled={isDownloading} onClick={handleDownload}>
+            <Button variant='outlined' className='save-button' disabled={isDownloading} onClick={handleDownload} startIcon={<DownloadIcon />}>
               {isDownloading ? 'Preparing…' : 'Save / Export'}
             </Button>
           </Box>
@@ -175,7 +186,7 @@ function App() {
           })}
         </DialogContent>
         <DialogActions className='preview-dialog-actions'>
-          <Button onClick={closePreview} className='back-button'>Back</Button>
+          <Button onClick={closePreview} className='back-button' startIcon={<ArrowBackIcon />}>Back</Button>
           <Button onClick={handleDownload} disabled={isDownloading} variant='contained' className='dialog-download-button' startIcon={<DownloadIcon />}>{isDownloading ? 'Preparing…' : 'Download'}</Button>
         </DialogActions>
       </Dialog>
