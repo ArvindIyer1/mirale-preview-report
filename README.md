@@ -2,6 +2,9 @@
 
 A standalone React prototype demonstrating PDF and XLSX report preview and download workflows for MirAIe PROFACTORY.
 
+<img width="1905" height="878" alt="Screenshot 2026-12-17 at 12 26 51 AM" src="https://github.com/user-attachments/assets/323100b5-9499-4613-a596-176867848497" />
+
+
 ## Project Overview
 
 This project demonstrates a report preview experience that allows users to review report data before downloading it in PDF or XLSX format.
@@ -21,18 +24,21 @@ The prototype includes a preview dialog, report downloads, a 500-row preview lim
 
 The generated PDF is displayed directly in the preview dialog.
 
-<img width="1910" height="873" alt="image" src="https://github.com/user-attachments/assets/8b62c79e-68b3-46a0-aba9-a33156e877df" />
+<img width="1916" height="878" alt="Screenshot 2026-12-17 at 12 27 27 AM" src="https://github.com/user-attachments/assets/e100c775-4cae-4145-aad1-1597bcdc964e" />
+
 
 
 ### XLSX Preview
 
 Report data is displayed in a spreadsheet-style preview.
-<img width="1908" height="879" alt="image" src="https://github.com/user-attachments/assets/d43e38b6-72fc-4118-993a-59118dfb3ada" />
+<img width="1911" height="877" alt="Screenshot 2026-12-17 at 12 27 54 AM" src="https://github.com/user-attachments/assets/a4edfdb3-2658-4d9c-9cb0-cc2a0bb68437" />
+
 
 ### Preview Download Workflow
 
 Users can download the report directly from the preview interface.
-<img width="1906" height="868" alt="Screenshot 2026-12-14 at 7 36 33 PM" src="https://github.com/user-attachments/assets/b1d965fb-6118-4a92-b232-d90deba5e301" />
+<img width="1907" height="878" alt="Screenshot 2026-12-17 at 12 28 53 AM" src="https://github.com/user-attachments/assets/18e2e24d-b47d-4d88-98a6-e86d2e05b4c7" />
+
 
 
 ## Features
