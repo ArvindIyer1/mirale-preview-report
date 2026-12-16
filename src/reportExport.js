@@ -2,8 +2,11 @@ import ExcelJS from '@mui/x-internal-exceljs-fork';
 import pdfMake from 'pdfmake/build/pdfmake';
 import pdfFonts from 'pdfmake/build/vfs_fonts';
 import saveAs from 'file-saver';
+import { MAX_PREVIEW_ROWS } from './reportPreview.js';
 
 pdfMake.addVirtualFileSystem(pdfFonts);
+
+const XLSX_PREVIEW_HEADER_ROWS = 2;
 
 function getGenerationDate() {
   return new Date().toLocaleDateString('en-GB', {
@@ -50,7 +53,11 @@ function getColumnNumber(reference) {
 }
 
 function getWorksheetPreview(worksheet) {
-  const merges = worksheet.model.merges.map((range) => {
+  const previewRowCount = Math.min(worksheet.rowCount, XLSX_PREVIEW_HEADER_ROWS + MAX_PREVIEW_ROWS);
+  const mergesByAnchor = new Map();
+  const mergedCellKeys = new Set();
+
+  worksheet.model.merges.forEach((range) => {
     const [start, end] = range.split(':');
     const startMatch = start.match(/([A-Z]+)(\d+)/);
     const endMatch = end.match(/([A-Z]+)(\d+)/);
@@ -58,25 +65,29 @@ function getWorksheetPreview(worksheet) {
     const firstRow = Number(startMatch[2]);
     const lastColumn = getColumnNumber(endMatch[1]);
     const lastRow = Number(endMatch[2]);
-    return {
+    const merge = {
       startRow: firstRow,
       startColumn: firstColumn,
       rowSpan: lastRow - firstRow + 1,
       columnSpan: lastColumn - firstColumn + 1,
     };
+    mergesByAnchor.set(`${firstRow}:${firstColumn}`, merge);
+
+    for (let row = firstRow; row <= Math.min(lastRow, previewRowCount); row += 1) {
+      for (let column = firstColumn; column <= Math.min(lastColumn, worksheet.columnCount); column += 1) {
+        if (row !== firstRow || column !== firstColumn) mergedCellKeys.add(`${row}:${column}`);
+      }
+    }
   });
 
   const rows = [];
-  for (let rowNumber = 1; rowNumber <= worksheet.rowCount; rowNumber += 1) {
+  for (let rowNumber = 1; rowNumber <= previewRowCount; rowNumber += 1) {
     const row = [];
     for (let columnNumber = 1; columnNumber <= worksheet.columnCount; columnNumber += 1) {
       const cell = worksheet.getCell(rowNumber, columnNumber);
-      const merge = merges.find(({ startRow, startColumn }) => startRow === rowNumber && startColumn === columnNumber);
-      const isMergedCell = merges.some(({ startRow, startColumn, rowSpan, columnSpan }) => (
-        rowNumber >= startRow && rowNumber < startRow + rowSpan
-        && columnNumber >= startColumn && columnNumber < startColumn + columnSpan
-        && (startRow !== rowNumber || startColumn !== columnNumber)
-      ));
+      const cellKey = `${rowNumber}:${columnNumber}`;
+      const merge = mergesByAnchor.get(cellKey);
+      const isMergedCell = mergedCellKeys.has(cellKey);
 
       row.push({
         value: isMergedCell ? '' : cell.text,
@@ -99,6 +110,7 @@ function getWorksheetPreview(worksheet) {
   return {
     name: worksheet.name,
     rows,
+    totalDataRows: Math.max(0, worksheet.rowCount - XLSX_PREVIEW_HEADER_ROWS),
     columnWidths: worksheet.columns.map(({ width }) => width || 20),
   };
 }
@@ -127,19 +139,22 @@ export async function downloadXlsx(tables) {
   downloadXlsxBuffer(buffer);
 }
 
-export async function createPdfBlob(tables, reportTitle) {
+export async function createPdfBlob(tables, reportTitle, maxRows = Number.POSITIVE_INFINITY) {
   const content = [{ text: reportTitle, style: 'title' },
     { text: `Report generation date: ${getGenerationDate()}`, style: 'date' }];
   tables.forEach((table) => {
     content.push({ text: table.title, style: 'sectionTitle' });
+    const body = [table.columns.map(({ header }) => ({ text: header, style: 'tableHeader' }))];
+    const rowCount = Math.min(table.rows.length, Math.max(0, Math.floor(maxRows)));
+    for (let rowIndex = 0; rowIndex < rowCount; rowIndex += 1) {
+      const row = table.rows[rowIndex];
+      body.push(table.columns.map(({ key }) => String(row[key] ?? '')));
+    }
     content.push({
       table: {
         headerRows: 1,
         widths: table.columns.map(() => '*'),
-        body: [
-          table.columns.map(({ header }) => ({ text: header, style: 'tableHeader' })),
-          ...table.rows.map((row) => table.columns.map(({ key }) => String(row[key] ?? ''))),
-        ],
+        body,
       },
       layout: 'lightHorizontalLines',
     });

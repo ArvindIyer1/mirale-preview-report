@@ -9,13 +9,14 @@ import {
 } from '@mui/material';
 import { REPORT_TITLE, reportData } from './data/reports/index.js';
 import { createPdfBlob, createXlsxArtifact, downloadPdf, downloadXlsx, downloadXlsxBuffer, prepareReport } from './reportExport.js';
-import { createPreviewTables, getPreviewLimitMessage } from './reportPreview.js';
+import { getPreviewLimitMessage, MAX_PREVIEW_ROWS } from './reportPreview.js';
 import useXlsxPreview from './XlsxPreview.jsx';
 import './App.css';
 
-function App() {
+/* eslint-disable react/prop-types */
+function App({ reportDataOverride = reportData, reportTitleOverride = REPORT_TITLE } = {}) {
   const [format, setFormat] = useState('PDF');
-  const [reportType, setReportType] = useState(REPORT_TITLE);
+  const [reportType, setReportType] = useState(reportTitleOverride);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
@@ -27,10 +28,10 @@ function App() {
   const generationId = useRef(0);
   const downloadInProgress = useRef(false);
   const { enqueueSnackbar } = useSnackbar();
-  const excludedReports = Object.keys(reportData).filter((name) => name !== REPORT_TITLE);
+  const excludedReports = Object.keys(reportDataOverride).filter((name) => name !== reportTitleOverride);
   const canPreview = !excludedReports.includes(reportType);
   const xlsxPreview = useXlsxPreview(xlsxSheets);
-  const reportSource = reportData[reportType];
+  const reportSource = reportDataOverride[reportType];
 
   const releasePreview = () => {
     if (pdfUrl) URL.revokeObjectURL(pdfUrl);
@@ -67,8 +68,7 @@ function App() {
       setPreparedTables(prepared);
       let nextPdfUrl = null;
       if (format === 'PDF') {
-        const previewTables = createPreviewTables(prepared);
-        const blob = await createPdfBlob(previewTables, REPORT_TITLE);
+        const blob = await createPdfBlob(prepared, reportTitleOverride, MAX_PREVIEW_ROWS);
         nextPdfUrl = URL.createObjectURL(blob);
       } else {
         const artifact = await createXlsxArtifact(prepared);
@@ -101,7 +101,7 @@ function App() {
       const data = preparedTables || prepareReport(reportSource);
       if (downloadFormat === 'XLSX' && previewOpen && xlsxBuffer) downloadXlsxBuffer(xlsxBuffer);
       else if (downloadFormat === 'XLSX') await downloadXlsx(data);
-      else await downloadPdf(data, REPORT_TITLE);
+      else await downloadPdf(data, reportTitleOverride);
       enqueueSnackbar(
         downloadFormat === 'XLSX' ? 'Excel report downloaded successfully.' : 'PDF downloaded successfully.',
         { variant: 'success' },
@@ -138,7 +138,7 @@ function App() {
               <Typography component='label' id='report-label' className='field-label'>Report</Typography>
               <FormControl fullWidth>
                 <Select aria-labelledby='report-label' value={reportType} onChange={(event) => setReportType(event.target.value)}>
-                  <MenuItem value={REPORT_TITLE}>{REPORT_TITLE}</MenuItem>
+                  <MenuItem value={reportTitleOverride}>{reportTitleOverride}</MenuItem>
                   {excludedReports.map((name) => <MenuItem key={name} value={name}>{name}</MenuItem>)}
                 </Select>
               </FormControl>
@@ -193,5 +193,6 @@ function App() {
     </Box>
   );
 }
+/* eslint-enable react/prop-types */
 
 export default App;

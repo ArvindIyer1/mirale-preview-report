@@ -5,6 +5,12 @@ import { SnackbarProvider } from 'notistack';
 import './index.css';
 import App from './App.jsx';
 
+const isPerformanceTestMode = import.meta.env.DEV
+  && new URLSearchParams(window.location.search).get('performanceTest') === '1';
+const AppEntry = isPerformanceTestMode
+  ? React.lazy(() => import('./dev/PerformanceTestHarness.jsx'))
+  : App;
+
 /* eslint-disable react/prop-types */
 const ToastTransition = React.forwardRef(function ToastTransition(props, ref) {
   const { children, in: isOpen, ...slideProps } = props;
@@ -33,7 +39,9 @@ ReactDOM.render(
       transitionDuration={{ enter: 225, exit: 180 }}
       classes={{ containerAnchorOriginTopRight: 'report-toast-container' }}
     >
-      <App />
+      <React.Suspense fallback={null}>
+        <AppEntry />
+      </React.Suspense>
     </SnackbarProvider>
   </React.StrictMode>,
   document.getElementById('root')

@@ -19,7 +19,8 @@ function useXlsxPreview(sheets) {
 
   if (!activeSheet) return null;
 
-  const { rows: visibleRows, totalDataRows } = getPreviewRows(activeSheet.rows, 2);
+  const { rows: visibleRows } = getPreviewRows(activeSheet.rows, 2);
+  const { totalDataRows } = activeSheet;
   const previewLimitMessage = getPreviewLimitMessage(totalDataRows);
 
   return (
