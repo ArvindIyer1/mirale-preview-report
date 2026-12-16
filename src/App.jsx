@@ -14,7 +14,7 @@ import useXlsxPreview from './XlsxPreview.jsx';
 import './App.css';
 
 /* eslint-disable react/prop-types */
-function App({ reportDataOverride = reportData, reportTitleOverride = REPORT_TITLE } = {}) {
+function App({ reportDataOverride = reportData, reportTitleOverride = REPORT_TITLE, renderPdfPreviewNotice = null } = {}) {
   const [format, setFormat] = useState('PDF');
   const [reportType, setReportType] = useState(reportTitleOverride);
   const [previewOpen, setPreviewOpen] = useState(false);
@@ -176,14 +176,18 @@ function App({ reportDataOverride = reportData, reportTitleOverride = REPORT_TIT
           )}
           {!isGenerating && !previewError && format === 'XLSX' && xlsxPreview}
           {!previewError && format === 'PDF' && pdfUrl && <Box component='iframe' title='PDF report preview' src={pdfUrl} className='pdf-preview-frame' />}
-          {!isGenerating && !previewError && format === 'PDF' && preparedTables?.map((table, tableIndex) => {
-            const previewLimitMessage = getPreviewLimitMessage(table.rows.length);
-            return previewLimitMessage && (
-              <Typography key={`${table.title}-${tableIndex}`} component='p' role='status' className='preview-row-limit-message'>
-                {previewLimitMessage}
-              </Typography>
-            );
-          })}
+          {!isGenerating && !previewError && format === 'PDF' && (
+            renderPdfPreviewNotice
+              ? renderPdfPreviewNotice(preparedTables)
+              : preparedTables?.map((table, tableIndex) => {
+                const previewLimitMessage = getPreviewLimitMessage(table.rows.length);
+                return previewLimitMessage && (
+                  <Typography key={`${table.title}-${tableIndex}`} component='p' role='status' className='preview-row-limit-message'>
+                    {previewLimitMessage}
+                  </Typography>
+                );
+              })
+          )}
         </DialogContent>
         <DialogActions className='preview-dialog-actions'>
           <Button onClick={closePreview} className='back-button' startIcon={<ArrowBackIcon />}>Back</Button>
